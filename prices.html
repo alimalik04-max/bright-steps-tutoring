@@ -40,7 +40,7 @@
       <a href="faq.html">Questions</a>
       <a class="nav-book" href="book.html">Book a free assessment</a>
     </nav>
-    <a class="btn sm top-book" href="book.html">Book a free assessment</a>
+    <a class="btn sm top-book" href="book.html">Book a free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
@@ -60,25 +60,26 @@
       <div class="calc-form">
         <fieldset>
           <legend>Where</legend>
-          <label class="pill"><input type="radio" name="where" value="home" checked> At home</label>
-          <label class="pill"><input type="radio" name="where" value="online"> Online</label>
+          <div class="seg"><label><input type="radio" name="where" value="home" checked> At home</label><label><input type="radio" name="where" value="online"> Online</label></div>
         </fieldset>
         <fieldset>
           <legend>Length of each lesson</legend>
-          <select id="len" aria-label="Lesson length"></select>
+          <div class="seg" id="len"></div>
         </fieldset>
         <fieldset>
           <legend>Lessons per week</legend>
-          <div class="stepper">
-            <button type="button" id="perMinus" aria-label="Fewer lessons per week">−</button>
-            <output id="perWeek">1</output>
-            <button type="button" id="perPlus" aria-label="More lessons per week">+</button>
+          <div class="stepper-wrap">
+            <div class="stepper">
+              <button type="button" id="perMinus" aria-label="Fewer lessons per week">−</button>
+              <output id="perWeek">1</output>
+              <button type="button" id="perPlus" aria-label="More lessons per week">+</button>
+            </div>
+            <span class="muted" id="perWord">lesson a week</span>
           </div>
         </fieldset>
         <fieldset>
           <legend>Pay for</legend>
-          <label class="pill"><input type="radio" name="pack" value="4" checked> 4 lessons</label>
-          <label class="pill"><input type="radio" name="pack" value="8"> 8 lessons</label>
+          <div class="seg"><label><input type="radio" name="pack" value="4" checked> 4 lessons</label><label><input type="radio" name="pack" value="8"> 8 lessons</label></div>
         </fieldset>
       </div>
       <div class="calc-out" aria-live="polite">
@@ -87,7 +88,7 @@
         <p class="out-detail" id="detail">4 lessons of 2 hours at $40 an hour.</p>
         <p class="out-week" id="weekly">About <b>$80 a week</b>, covering 4 weeks.</p>
         <p class="out-offer" id="offerNote" hidden>Winter break price: 15% off this first payment when you book by January 10.</p>
-        <a class="btn light full" href="book.html">Book the free assessment first <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn light full" id="calcBook" href="book.html?where=home">Book the free assessment first <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
     </div>
   </div>
@@ -157,7 +158,7 @@
 
 <div class="mobile-bar">
   <a class="btn ghost" href="sms:+14377274621">Text us</a>
-  <a class="btn" href="book.html">Free assessment</a>
+  <a class="btn" href="book.html">Free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
 </div>
 
 <script src="assets/site.js" defer></script>

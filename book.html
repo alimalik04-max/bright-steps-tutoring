@@ -40,7 +40,7 @@
       <a href="faq.html">Questions</a>
       <a class="nav-book" href="book.html">Book a free assessment</a>
     </nav>
-    <a class="btn sm top-book" href="book.html">Book a free assessment</a>
+    <a class="btn sm top-book" href="book.html">Book a free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
@@ -73,8 +73,9 @@
     <div data-reveal style="--d:1">
       <form class="book-form" id="bookForm" novalidate>
         <div class="step-title"><span>1</span> Pick a time</div>
-        <div class="days" id="days" role="listbox" aria-label="Day"></div>
+        <div class="days-wrap"><div class="days" id="days" role="listbox" aria-label="Day"></div></div>
         <div class="times" id="times" aria-live="polite"></div>
+        <p class="picked" id="picked" hidden></p>
 
         <div class="step-title"><span>2</span> About your child</div>
         <div class="row2">
@@ -86,20 +87,22 @@
           </label>
           <label>Lessons would be
             <select name="where">
-              <option>At home in Mississauga</option>
-              <option>Online</option>
+              <option value="At home in Mississauga">At home in Mississauga</option>
+              <option value="Online">Online</option>
               <option>Not sure yet</option>
             </select>
           </label>
         </div>
         <fieldset class="chips">
-          <legend>Help with</legend>
+          <legend>Help with <span class="opt">(pick any)</span></legend>
+          <div class="chip-row">
           <label><input type="checkbox" name="subject" value="Math"> Math</label>
           <label><input type="checkbox" name="subject" value="Reading"> Reading</label>
           <label><input type="checkbox" name="subject" value="Writing"> Writing</label>
           <label><input type="checkbox" name="subject" value="Spelling"> Spelling</label>
           <label><input type="checkbox" name="subject" value="Homework help"> Homework help</label>
           <label><input type="checkbox" name="subject" value="Other"> Other</label>
+          </div>
         </fieldset>
 
         <div class="step-title"><span>3</span> How to reach you</div>
@@ -114,13 +117,13 @@
         <label>Anything we should know? <span class="opt">(optional)</span><textarea name="notes" rows="3" placeholder="For example: struggles with word problems, report card coming in February"></textarea></label>
 
         <p class="form-error" id="formError" role="alert"></p>
-        <button class="btn lg full" type="submit">Request this time</button>
+        <button class="btn lg full" type="submit">Request this time <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></button>
         <p class="tiny muted">We only use your details to arrange lessons. We never share them.</p>
       </form>
 
       <div class="sent" id="sent" hidden tabindex="-1">
-        <p class="hand">Thank you!</p>
-        <h3>Almost done</h3>
+        <svg class="tick" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35"/><path d="M25 39l9 9 17-19"/></svg>
+        <h3 id="sentTitle">Almost done</h3>
         <p id="sentText"></p>
         <div class="sent-actions" id="sentActions"></div>
         <button class="link" type="button" id="again">Change something</button>
@@ -161,7 +164,7 @@
 
 <div class="mobile-bar">
   <a class="btn ghost" href="sms:+14377274621">Text us</a>
-  <a class="btn" href="book.html">Free assessment</a>
+  <a class="btn" href="book.html">Free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
 </div>
 
 <script src="assets/site.js" defer></script>
