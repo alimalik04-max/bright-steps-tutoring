@@ -27,36 +27,34 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const money = n => "$" + (Math.round(n * 100) / 100).toLocaleString("en-CA", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const today = new Date();
-$("#yr").textContent = today.getFullYear();
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ($("#yr")) $("#yr").textContent = today.getFullYear();
 
 /* ---------- winter offer ---------- */
 const offerEnd = new Date(CONFIG.offer.endsOn + "T23:59:59");
 const offerOn = today <= offerEnd;
-if (offerOn) {
+if (offerOn && $("#offerBar")) {
   $("#offerBar").hidden = false;
   const days = Math.ceil((offerEnd - today) / 864e5);
   $("#offerLeft").textContent = days <= 1 ? "Last day to book" : `${days} days left to book`;
 }
 
-/* ---------- at home / online tabs ---------- */
-const tabs = $$('[role="tab"]');
-function pickTab(t) {
-  tabs.forEach(b => {
-    const on = b === t;
-    b.setAttribute("aria-selected", on);
-    b.tabIndex = on ? 0 : -1;
-    $("#" + b.getAttribute("aria-controls")).hidden = !on;
-  });
+/* ---------- header: solid on scroll, mobile menu ---------- */
+const header = $(".top");
+const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const menuBtn = $("#menuBtn");
+if (menuBtn) {
+  const setMenu = open => {
+    document.body.classList.toggle("nav-open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+  $$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("nav-open")) { setMenu(false); menuBtn.focus(); } });
+  matchMedia("(min-width: 901px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 }
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => pickTab(t));
-  t.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-      pickTab(n); n.focus();
-    }
-  });
-});
 
 /* ---------- what we teach ---------- */
 const TOPICS = {
@@ -82,12 +80,24 @@ const TOPICS = {
   ]
 };
 function showBand(band) {
-  $$(".grade-pick button").forEach(b => b.setAttribute("aria-checked", b.dataset.band === band));
+  $$(".grade-pick button").forEach(b => { const on = b.dataset.band === band; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
   $("#topics").innerHTML = TOPICS[band].map(([h, items]) =>
     `<div class="topic"><h3>${h}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
 }
-$$(".grade-pick button").forEach(b => b.addEventListener("click", () => showBand(b.dataset.band)));
-showBand("k2");
+if ($("#topics")) {
+  const gb = $$(".grade-pick button");
+  gb.forEach((b, i) => {
+    b.addEventListener("click", () => showBand(b.dataset.band));
+    b.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const n = gb[(i + step + gb.length) % gb.length];
+      showBand(n.dataset.band); n.focus();
+    });
+  });
+  showBand("k2");
+}
 
 /* ---------- price calculator ---------- */
 const LENGTHS = { home: [2, 2.5, 3], online: [1] };
@@ -117,12 +127,14 @@ function calc() {
   $("#weekly").innerHTML = `About <b>${money(perWeek * len * CONFIG.rate)} a week</b>${offerOn ? " at the regular price" : ""}, covering ${weekWord}.`;
   $("#offerNote").hidden = !offerOn;
 }
-$$('input[name="where"]').forEach(r => r.addEventListener("change", () => { fillLengths(); calc(); }));
-$$('input[name="pack"]').forEach(r => r.addEventListener("change", calc));
-$("#len").addEventListener("change", calc);
-$("#perMinus").addEventListener("click", () => { perWeek = Math.max(1, perWeek - 1); calc(); });
-$("#perPlus").addEventListener("click", () => { perWeek = Math.min(3, perWeek + 1); calc(); });
-fillLengths(); calc();
+if ($("#calc")) {
+  $$('input[name="where"]').forEach(r => r.addEventListener("change", () => { fillLengths(); calc(); }));
+  $$('input[name="pack"]').forEach(r => r.addEventListener("change", calc));
+  $("#len").addEventListener("change", calc);
+  $("#perMinus").addEventListener("click", () => { perWeek = Math.max(1, perWeek - 1); calc(); });
+  $("#perPlus").addEventListener("click", () => { perWeek = Math.min(3, perWeek + 1); calc(); });
+  fillLengths(); calc();
+}
 
 /* ---------- assessment booking ---------- */
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -154,7 +166,7 @@ function pickDay(btn) {
     $("#formError").textContent = "";
   }));
 }
-buildDays();
+if ($("#bookForm")) buildDays();
 
 function readForm() {
   const f = $("#bookForm");
@@ -208,7 +220,7 @@ function busy(form, on) {
   b.disabled = on; b.textContent = on ? "Sending..." : b.dataset.label;
 }
 
-$("#bookForm").addEventListener("submit", async e => {
+$("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (!chosen.date || !chosen.time) {
     $("#formError").textContent = !chosen.date ? "Please pick a day." : "Please pick a time.";
@@ -243,4 +255,14 @@ function showDone(text, actions) {
   $("#sent").hidden = false;
   $("#sent").focus();
 }
-$("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
+if ($("#again")) $("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
+
+/* ---------- gentle fade-in as sections scroll into view ---------- */
+(() => {
+  const els = $$("[data-reveal]");
+  if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+  els.forEach(el => io.observe(el));
+})();

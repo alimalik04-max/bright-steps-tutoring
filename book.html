@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a free assessment · BrightSteps Tutoring</title>
+<meta name="description" content="Book a free 30-minute online assessment with BrightSteps Tutoring. Pick a time, tell us about your child, and we'll confirm by text or email.">
+<meta name="theme-color" content="#fbf7f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book a free assessment · BrightSteps Tutoring">
+<meta property="og:description" content="Book a free 30-minute online assessment with BrightSteps Tutoring. Pick a time, tell us about your child, and we'll confirm by text or email.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400..600,100&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="book.html">
+<div class="glow-bg" aria-hidden="true"><i></i><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="offer-bar" id="offerBar" hidden>
+  <div class="wrap">
+    <span><b>Winter break offer:</b> 15% off your first 4 or 8 lessons when you book by January 10.</span>
+    <span class="offer-left" id="offerLeft"></span>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="BrightSteps Tutoring, home">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 30h10v-8h10v-8h10V4h6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="35" cy="4" r="3.2" fill="#e8772e"/></svg>
+      <span>BrightSteps<small>Tutoring</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lessons</a>
+      <a href="prices.html">Prices</a>
+      <a href="faq.html">Questions</a>
+      <a class="nav-book" href="book.html">Book a free assessment</a>
+    </nav>
+    <a class="btn sm top-book" href="book.html">Book a free assessment</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="dot"></span>Free assessment</p>
+    <h1 data-reveal style="--d:1">Let's find out where your child <em>is today.</em></h1>
+  </div>
+</section>
+
+<section class="section tight" id="book">
+  <div class="wrap book">
+    <div class="book-intro" data-reveal>
+      <p class="lede">Pick a time that suits you. Assessments are about 30 minutes, online, with you and your child. We'll confirm by text or email, usually the same day.</p>
+      <ul class="ticks small">
+        <li>Free, with no obligation to sign up</li>
+        <li>Times shown in Mississauga time</li>
+        <li>Rather talk first? Call or text <a class="tel" href="tel:+14377274621">437-727-4621</a></li>
+      </ul>
+      <p class="foot-h">What happens</p>
+      <ol class="mini-steps">
+        <li>Your child does a few short reading and math activities at their grade level.</li>
+        <li>We ask what you've noticed and what the teacher has said.</li>
+        <li>We tell you what's going well, what to work on first, and how often to meet.</li>
+      </ol>
+    </div>
+
+    <div data-reveal style="--d:1">
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="step-title"><span>1</span> Pick a time</div>
+        <div class="days" id="days" role="listbox" aria-label="Day"></div>
+        <div class="times" id="times" aria-live="polite"></div>
+
+        <div class="step-title"><span>2</span> About your child</div>
+        <div class="row2">
+          <label>Grade
+            <select name="grade" required>
+              <option value="">Choose</option>
+              <option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
+            </select>
+          </label>
+          <label>Lessons would be
+            <select name="where">
+              <option>At home in Mississauga</option>
+              <option>Online</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="chips">
+          <legend>Help with</legend>
+          <label><input type="checkbox" name="subject" value="Math"> Math</label>
+          <label><input type="checkbox" name="subject" value="Reading"> Reading</label>
+          <label><input type="checkbox" name="subject" value="Writing"> Writing</label>
+          <label><input type="checkbox" name="subject" value="Spelling"> Spelling</label>
+          <label><input type="checkbox" name="subject" value="Homework help"> Homework help</label>
+          <label><input type="checkbox" name="subject" value="Other"> Other</label>
+        </fieldset>
+
+        <div class="step-title"><span>3</span> How to reach you</div>
+        <div class="row2">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Neighbourhood <span class="opt">(for home lessons)</span><input name="area" placeholder="e.g. Erin Mills"></label>
+        </div>
+        <div class="row2">
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+        </div>
+        <label>Anything we should know? <span class="opt">(optional)</span><textarea name="notes" rows="3" placeholder="For example: struggles with word problems, report card coming in February"></textarea></label>
+
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn lg full" type="submit">Request this time</button>
+        <p class="tiny muted">We only use your details to arrange lessons. We never share them.</p>
+      </form>
+
+      <div class="sent" id="sent" hidden tabindex="-1">
+        <p class="hand">Thank you!</p>
+        <h3>Almost done</h3>
+        <p id="sentText"></p>
+        <div class="sent-actions" id="sentActions"></div>
+        <button class="link" type="button" id="again">Change something</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="brand-foot">BrightSteps Tutoring</p>
+      <p class="muted">One-on-one tutoring for Kindergarten to Grade 10.<br>At home in Mississauga, Ontario, and online.</p>
+    </div>
+    <div>
+      <p class="foot-h">Explore</p>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="lessons.html">Lessons</a></li>
+        <li><a href="lessons.html#subjects">What we teach</a></li>
+        <li><a href="prices.html">Prices</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14377274621">437-727-4621</a></li>
+        <li><a href="mailto:contact@alimalikbusiness.ca" id="footMail">contact@alimalikbusiness.ca</a></li>
+        <li>Facebook: BrightSteps Tutoring</li>
+        <li><a href="book.html">Book a free assessment</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap tiny muted foot-copy">© <span id="yr"></span> BrightSteps Tutoring</p>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn ghost" href="sms:+14377274621">Text us</a>
+  <a class="btn" href="book.html">Free assessment</a>
+</div>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

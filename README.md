@@ -1,14 +1,18 @@
 # BrightSteps Tutoring website
 
-One page site for BrightSteps Tutoring (Kindergarten to Grade 10, Mississauga and online).
+Website for BrightSteps Tutoring (Kindergarten to Grade 10, Mississauga and online).
 Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to see it.
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | All the words on the page |
-| `assets/style.css` | Colours, fonts and layout |
+| `index.html` | Home page |
+| `lessons.html` | How it works, at home or online, and what we teach by grade |
+| `prices.html` | Price calculator, what's included, paying and cancelling |
+| `book.html` | The free assessment booking form |
+| `faq.html` | Questions parents ask |
+| `assets/style.css` | Colours, fonts and layout (colours are at the top) |
 | `assets/site.js` | Prices, assessment times, the offer, and the booking form |
 | `assets/favicon.svg` | The little stair icon in the browser tab |
 | `CNAME` | The web address GitHub Pages should use |
@@ -18,11 +22,13 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 
 Everything that changes often is at the top of `assets/site.js`, in `CONFIG`:
 
-- **Price:** `rate: 40`. Also update the "$40" lines in `index.html` (search for `$40`).
+- **Price:** `rate: 40`. Also update the "$40" and "$80" text in the pages (search all the `.html` files for `$40`).
 - **Assessment times:** `slots`. Days are numbers, 0 is Sunday and 6 is Saturday. Times use the 24-hour clock, so 6:30 PM is `"18:30"`.
 - **Days off:** add dates to `closed`, like `"2027-03-14"`.
-- **Winter offer:** `offer.endsOn`. The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of `index.html`.
+- **Winter offer:** `offer.endsOn`. The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
 - **What we teach:** the `TOPICS` list in `site.js`.
+
+The menu, footer and offer banner are repeated at the top and bottom of each page. If you change one, change it in all five pages.
 
 ## Getting booking requests by email
 
@@ -54,6 +60,6 @@ It's a good idea to also verify alimalikbusiness.ca under your GitHub profile Se
 
 ## Before going live
 
-- Read "A note from Ali" in the "At home or online" section. It is written in your voice and needs your check.
+- Read "A note from Ali" on the home page. It is written in your voice and needs your check.
 - Check the cancellation rule in the FAQ (24 hours notice).
 - No student names, photos or work are on the page. Keep it that way unless a parent agrees in writing.
