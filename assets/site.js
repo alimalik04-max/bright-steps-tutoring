@@ -103,21 +103,33 @@ if ($("#topics")) {
 const LENGTHS = { home: [2, 2.5, 3], online: [1] };
 let perWeek = 1;
 const hrs = h => (h === 1 ? "1 hour" : `${h} hours`);
+const lenNow = () => parseFloat(($('input[name="len"]:checked') || {}).value || 2);
 function fillLengths() {
   const where = $('input[name="where"]:checked').value;
-  const sel = $("#len");
-  const prev = parseFloat(sel.value);
-  sel.innerHTML = LENGTHS[where].map(h => `<option value="${h}">${hrs(h)}</option>`).join("");
-  if (LENGTHS[where].includes(prev)) sel.value = prev;
-  sel.disabled = LENGTHS[where].length === 1;
+  const prev = $('input[name="len"]:checked') ? lenNow() : null;
+  const opts = LENGTHS[where];
+  const pick = opts.includes(prev) ? prev : opts[0];
+  $("#len").classList.toggle("single", opts.length === 1);
+  $("#len").innerHTML = opts.map(h => `<label><input type="radio" name="len" value="${h}"${h === pick ? " checked" : ""}> ${hrs(h)}</label>`).join("");
+  $$('input[name="len"]').forEach(r => r.addEventListener("change", calc));
+  $("#calcBook").href = `book.html?where=${where}`;
 }
+let lastTotal = "";
 function calc() {
-  const len = parseFloat($("#len").value);
+  const len = lenNow();
   const pack = parseInt($('input[name="pack"]:checked').value, 10);
   const full = pack * len * CONFIG.rate;
   const pay = offerOn ? full * (1 - CONFIG.offer.percent / 100) : full;
   $("#perWeek").textContent = perWeek;
-  $("#total").textContent = money(pay);
+  $("#perWord").textContent = perWeek === 1 ? "lesson a week" : "lessons a week";
+  $("#perMinus").disabled = perWeek <= 1;
+  $("#perPlus").disabled = perWeek >= 3;
+  const total = $("#total");
+  total.textContent = money(pay);
+  if (lastTotal && lastTotal !== total.textContent && !reduceMotion) {
+    const box = total.parentElement; box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump");
+  }
+  lastTotal = total.textContent;
   $("#was").hidden = !offerOn;
   $("#was").textContent = money(full);
   $("#detail").textContent = `${pack} lessons of ${hrs(len)} at ${money(CONFIG.rate)} an hour.`;
@@ -130,7 +142,6 @@ function calc() {
 if ($("#calc")) {
   $$('input[name="where"]').forEach(r => r.addEventListener("change", () => { fillLengths(); calc(); }));
   $$('input[name="pack"]').forEach(r => r.addEventListener("change", calc));
-  $("#len").addEventListener("change", calc);
   $("#perMinus").addEventListener("click", () => { perWeek = Math.max(1, perWeek - 1); calc(); });
   $("#perPlus").addEventListener("click", () => { perWeek = Math.min(3, perWeek + 1); calc(); });
   fillLengths(); calc();
@@ -139,6 +150,8 @@ if ($("#calc")) {
 /* ---------- assessment booking ---------- */
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYFULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONFULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const nice = t => { const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 let chosen = { date: null, time: null };
 
@@ -152,21 +165,60 @@ function buildDays() {
   $("#days").innerHTML = out.map(d =>
     `<button type="button" class="day" role="option" aria-selected="false" data-date="${iso(d)}" aria-label="${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`).join("");
   $$(".day").forEach(b => b.addEventListener("click", () => pickDay(b)));
-  $("#times").innerHTML = `<p class="small muted" style="margin:6px 0 0">Choose a day to see open times.</p>`;
+  $("#times").innerHTML = `<p class="hint">Choose a day to see open times.</p>`;
 }
 function pickDay(btn) {
   $$(".day").forEach(b => b.setAttribute("aria-selected", b === btn));
   chosen = { date: btn.dataset.date, time: null };
+  $("#picked").hidden = true;
+  clearError("days");
   const d = new Date(btn.dataset.date + "T12:00:00");
   $("#times").innerHTML = CONFIG.slots[d.getDay()].map(t =>
     `<button type="button" class="time" aria-pressed="false" data-time="${t}">${nice(t)}</button>`).join("");
   $$(".time").forEach(b => b.addEventListener("click", () => {
     $$(".time").forEach(x => x.setAttribute("aria-pressed", x === b));
     chosen.time = b.dataset.time;
-    $("#formError").textContent = "";
+    clearError("days");
+    $("#picked").textContent = `${DAYFULL[d.getDay()]}, ${MONFULL[d.getMonth()]} ${d.getDate()} at ${nice(chosen.time)}. About 30 minutes, online.`;
+    $("#picked").hidden = false;
   }));
 }
-if ($("#bookForm")) buildDays();
+if ($("#bookForm")) {
+  buildDays();
+  // book.html?where=online (from the price calculator or the lesson cards) fills in the lesson type
+  const w = new URLSearchParams(location.search).get("where");
+  const map = { home: "At home in Mississauga", online: "Online" };
+  if (map[w]) $("#bookForm").elements.where.value = map[w];
+  // clear a field's message as soon as it's fixed
+  $$("#bookForm input, #bookForm select, #bookForm textarea").forEach(el =>
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => clearError(el.name)));
+}
+
+/* help shown right next to the field that needs it */
+function fieldEls(name) {
+  if (name === "days") return [$("#days")];
+  if (name === "contact") return [$("#bookForm").elements.phone, $("#bookForm").elements.email];
+  return [$("#bookForm").elements[name]];
+}
+function showError(name, text) {
+  $("#formError").textContent = text;
+  const els = fieldEls(name);
+  els.forEach(el => { if (el.tagName !== "DIV") el.setAttribute("aria-invalid", "true"); });
+  const first = els[0];
+  first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  if (first.tagName === "DIV") { const t = $(".time") || $(".day"); t && t.focus({ preventScroll: true }); }
+  else first.focus({ preventScroll: true });
+  const label = first.closest("label") || first.parentElement;
+  if (!label.querySelector(".field-hint")) label.insertAdjacentHTML("beforeend", `<span class="field-hint" data-for="${name}">${text}</span>`);
+}
+function clearError(name) {
+  const names = name === "phone" || name === "email" ? ["contact", "email"] : [name];
+  names.forEach(n => {
+    $$(`.field-hint[data-for="${n}"]`).forEach(h => h.remove());
+    if ($("#bookForm")) fieldEls(n).forEach(el => el && el.removeAttribute && el.removeAttribute("aria-invalid"));
+  });
+  if (!$(".field-hint")) $("#formError").textContent = "";
+}
 
 function readForm() {
   const f = $("#bookForm");
@@ -216,22 +268,24 @@ async function sendOnline(subject, fromName, f) {
 }
 function busy(form, on) {
   const b = form.querySelector('button[type="submit"]');
-  if (!b.dataset.label) b.dataset.label = b.textContent;
-  b.disabled = on; b.textContent = on ? "Sending..." : b.dataset.label;
+  if (!b.dataset.label) b.dataset.label = b.innerHTML;
+  b.disabled = on; b.innerHTML = on ? `<span class="spin" aria-hidden="true"></span> Sending your request` : b.dataset.label;
 }
 
 $("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
   e.preventDefault();
+  $$(".field-hint").forEach(h => h.remove());
+  $$('#bookForm [aria-invalid="true"]').forEach(el => el.removeAttribute("aria-invalid"));
   if (!chosen.date || !chosen.time) {
-    $("#formError").textContent = !chosen.date ? "Please pick a day." : "Please pick a time.";
+    showError("days", !chosen.date ? "Please pick a day for the assessment." : "Please pick a time on that day.");
     return;
   }
   const r = readForm();
-  const err = !r.grade ? "Please choose your child's grade." :
-    !r.name ? "Please add your name." :
-    !r.phone && !r.email ? "Please add a phone number or email so we can confirm." :
-    r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email) ? "Please check your email address. It looks incomplete." : "";
-  if (err) { $("#formError").textContent = err; return; }
+  const err = !r.grade ? ["grade", "Please choose your child's grade."] :
+    !r.name ? ["name", "Please add your name."] :
+    !r.phone && !r.email ? ["contact", "Please add a phone number or email so we can confirm."] :
+    r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email) ? ["email", "Please check your email address. It looks incomplete."] : null;
+  if (err) { showError(...err); return; }
   $("#formError").textContent = "";
   const body = message(r);
 
@@ -240,20 +294,22 @@ $("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
   const sent = await sendOnline(subject, "BrightSteps website", { name: r.name, phone: r.phone, email: r.email, body });
   busy(e.target, false);
   if (sent) {
-    showDone(`Thanks, ${r.name.split(" ")[0]}. We've got your request for ${r.when}. We'll confirm by ${r.phone ? "text" : "email"} soon.`, []);
+    showDone("Request sent", `Thanks, ${r.name.split(" ")[0]}. We've got your request for ${r.when}. We'll confirm by ${r.phone ? "text" : "email"}, usually the same day.`, []);
     return;
   }
-  showDone(`Your request for ${r.when} is ready. Send it by email or text and we'll confirm the time.`, [
+  showDone("Almost done", `Your request for ${r.when} is ready. Send it by email or text and we'll confirm the time.`, [
     `<a class="btn full" href="mailto:${CONFIG.email}?${CONFIG.copyEmail ? `cc=${encodeURIComponent(CONFIG.copyEmail)}&` : ""}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">Send by email</a>`,
     `<a class="btn ghost full" href="sms:${CONFIG.phone}?&body=${encodeURIComponent(body)}">Send by text</a>`
   ]);
 });
-function showDone(text, actions) {
+function showDone(title, text, actions) {
   $("#bookForm").hidden = true;
+  $("#sentTitle").textContent = title;
   $("#sentText").textContent = text;
   $("#sentActions").innerHTML = actions.join("");
   $("#sent").hidden = false;
-  $("#sent").focus();
+  $("#sent").focus({ preventScroll: true });
+  $("#sent").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 }
 if ($("#again")) $("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
 
