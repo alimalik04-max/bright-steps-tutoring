@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices · BrightSteps Tutoring</title>
+<meta name="description" content="BrightSteps Tutoring costs $40 an hour, online or at home in Mississauga. Work out your first payment, with no contracts.">
+<meta name="theme-color" content="#fbf7f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prices · BrightSteps Tutoring">
+<meta property="og:description" content="BrightSteps Tutoring costs $40 an hour, online or at home in Mississauga. Work out your first payment, with no contracts.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400..600,100&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="prices.html">
+<div class="glow-bg" aria-hidden="true"><i></i><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="offer-bar" id="offerBar" hidden>
+  <div class="wrap">
+    <span><b>Winter break offer:</b> 15% off your first 4 or 8 lessons when you book by January 10.</span>
+    <span class="offer-left" id="offerLeft"></span>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="BrightSteps Tutoring, home">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 30h10v-8h10v-8h10V4h6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="35" cy="4" r="3.2" fill="#e8772e"/></svg>
+      <span>BrightSteps<small>Tutoring</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lessons</a>
+      <a href="prices.html" aria-current="page">Prices</a>
+      <a href="faq.html">Questions</a>
+      <a class="nav-book" href="book.html">Book a free assessment</a>
+    </nav>
+    <a class="btn sm top-book" href="book.html">Book a free assessment</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="dot"></span>Prices</p>
+    <h1 data-reveal style="--d:1">$40 an hour, <em>no contracts.</em></h1>
+    <p class="lede" data-reveal style="--d:2">The same price for online and at-home lessons. You pay for 4 or 8 lessons at a time by Interac e-Transfer. Try different options below to see your first payment.</p>
+  </div>
+</section>
+
+<section class="section tight" id="calc-section">
+  <div class="wrap">
+    <div class="calc" id="calc" data-reveal>
+      <div class="calc-form">
+        <fieldset>
+          <legend>Where</legend>
+          <label class="pill"><input type="radio" name="where" value="home" checked> At home</label>
+          <label class="pill"><input type="radio" name="where" value="online"> Online</label>
+        </fieldset>
+        <fieldset>
+          <legend>Length of each lesson</legend>
+          <select id="len" aria-label="Lesson length"></select>
+        </fieldset>
+        <fieldset>
+          <legend>Lessons per week</legend>
+          <div class="stepper">
+            <button type="button" id="perMinus" aria-label="Fewer lessons per week">−</button>
+            <output id="perWeek">1</output>
+            <button type="button" id="perPlus" aria-label="More lessons per week">+</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Pay for</legend>
+          <label class="pill"><input type="radio" name="pack" value="4" checked> 4 lessons</label>
+          <label class="pill"><input type="radio" name="pack" value="8"> 8 lessons</label>
+        </fieldset>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="out-label">Your first payment</p>
+        <p class="out-total"><span id="total">$320</span> <s id="was" hidden></s></p>
+        <p class="out-detail" id="detail">4 lessons of 2 hours at $40 an hour.</p>
+        <p class="out-week" id="weekly">About <b>$80 a week</b>, covering 4 weeks.</p>
+        <p class="out-offer" id="offerNote" hidden>Winter break price: 15% off this first payment when you book by January 10.</p>
+        <a class="btn light full" href="book.html">Book the free assessment first <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Every family gets</p>
+    <h2 data-reveal style="--d:1">What's <em>included.</em></h2>
+    <div class="features" style="margin-top:32px">
+      <div class="feature" data-reveal><span class="f-ico">1</span><h3>A free assessment</h3><p>About 30 minutes online, then a simple plan. No obligation to sign up.</p></div>
+      <div class="feature" data-reveal style="--d:1"><span class="f-ico">2</span><h3>The same tutor</h3><p>One-on-one with one tutor every week, so your child doesn't have to start over.</p></div>
+      <div class="feature" data-reveal style="--d:2"><span class="f-ico">3</span><h3>Practice between lessons</h3><p>Short practice of 20 to 25 minutes on a couple of days, matched to what we covered.</p></div>
+    </div>
+    <dl class="pay-rows" data-reveal>
+      <div><dt>How to pay</dt><dd>Interac e-Transfer, before the lessons start. You get an invoice by email.</dd></div>
+      <div><dt>How many at a time</dt><dd>4 or 8 lessons. No long contracts.</dd></div>
+      <div><dt>Moving a lesson</dt><dd>Let us know at least 24 hours ahead and we'll move it. Lessons cancelled with less notice count as taught.</dd></div>
+      <div><dt>Why 2 hours at home</dt><dd>It covers the travel to your home and gives enough time to settle in, work, take a short break and review.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-card" data-reveal>
+      <p class="eyebrow">Free to start</p>
+      <h2>Start with the free assessment, <em>then decide.</em></h2>
+      <p>Plenty of families take a few days to decide. There's no payment until you choose to go ahead.</p>
+      <div class="cta-row">
+        <a class="btn light lg" href="book.html">Book a free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn ghost lg" href="sms:+14377274621">Text 437-727-4621</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="brand-foot">BrightSteps Tutoring</p>
+      <p class="muted">One-on-one tutoring for Kindergarten to Grade 10.<br>At home in Mississauga, Ontario, and online.</p>
+    </div>
+    <div>
+      <p class="foot-h">Explore</p>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="lessons.html">Lessons</a></li>
+        <li><a href="lessons.html#subjects">What we teach</a></li>
+        <li><a href="prices.html">Prices</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14377274621">437-727-4621</a></li>
+        <li><a href="mailto:contact@alimalikbusiness.ca" id="footMail">contact@alimalikbusiness.ca</a></li>
+        <li>Facebook: BrightSteps Tutoring</li>
+        <li><a href="book.html">Book a free assessment</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap tiny muted foot-copy">© <span id="yr"></span> BrightSteps Tutoring</p>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn ghost" href="sms:+14377274621">Text us</a>
+  <a class="btn" href="book.html">Free assessment</a>
+</div>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
