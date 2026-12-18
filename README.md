@@ -1,0 +1,59 @@
+# BrightSteps Tutoring website
+
+One page site for BrightSteps Tutoring (Kindergarten to Grade 10, Mississauga and online).
+Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to see it.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | All the words on the page |
+| `assets/style.css` | Colours, fonts and layout |
+| `assets/site.js` | Prices, assessment times, the offer, and the booking form |
+| `assets/favicon.svg` | The little stair icon in the browser tab |
+| `CNAME` | The web address GitHub Pages should use |
+| `404.html` | Page shown for a broken link |
+
+## Common changes
+
+Everything that changes often is at the top of `assets/site.js`, in `CONFIG`:
+
+- **Price:** `rate: 40`. Also update the "$40" lines in `index.html` (search for `$40`).
+- **Assessment times:** `slots`. Days are numbers, 0 is Sunday and 6 is Saturday. Times use the 24-hour clock, so 6:30 PM is `"18:30"`.
+- **Days off:** add dates to `closed`, like `"2027-03-14"`.
+- **Winter offer:** `offer.endsOn`. The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of `index.html`.
+- **What we teach:** the `TOPICS` list in `site.js`.
+
+## Getting booking requests by email
+
+Every request can be emailed to contact@alimalikbusiness.ca the moment someone presses the button, through Web3Forms (free plan: 250 requests a month, no card needed).
+
+1. Go to web3forms.com and find the box that creates an access key.
+2. Enter contact@alimalikbusiness.ca and press the button.
+3. Open the email Web3Forms sends and copy the access key.
+4. Paste it between the quotes of `web3formsKey` near the top of `assets/site.js`, and do the same in the other site. One key works for both sites.
+5. Send yourself a test request from the live page and check that the email arrives (look in spam the first time).
+
+To send Nayalash a copy of every request too, he makes his own free key the same way with nayalash@alimalikbusiness.ca, and you paste it into `copyKey`. Your key decides what the visitor sees; his copy is extra. The "Send by email" fallback already copies him through `copyEmail`.
+
+The key is safe to have in the page. Until it is filled in, or if Web3Forms is ever down, the form falls back to "Send by email" and "Send by text" buttons that open the visitor's own email or text app.
+
+Backup option: a free Formspree form (50 requests a month). Paste its form address into `formEndpoint` and leave `web3formsKey` empty.
+
+## Putting it online
+
+The repository is public, so GitHub Pages hosts the site for free. Anyone can read these files, which hold only what the live site already shows.
+
+1. Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
+2. Settings → Pages → Custom domain: `tutoring.alimalikbusiness.ca`.
+3. At Porkbun, DNS for alimalikbusiness.ca, add a record: type `CNAME`, host `tutoring`, answer `alimalik04-max.github.io`.
+4. Wait for the DNS check in Pages to turn green, then tick "Enforce HTTPS".
+
+Your Google Workspace email records are not touched by this.
+It's a good idea to also verify alimalikbusiness.ca under your GitHub profile Settings → Pages, so nobody else can claim a subdomain of it.
+
+## Before going live
+
+- Read "A note from Ali" in the "At home or online" section. It is written in your voice and needs your check.
+- Check the cancellation rule in the FAQ (24 hours notice).
+- No student names, photos or work are on the page. Keep it that way unless a parent agrees in writing.

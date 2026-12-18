@@ -1,0 +1,246 @@
+/* BrightSteps Tutoring site script.
+   EDIT THESE when something changes. Everything else reads from here. */
+const CONFIG = {
+  phone: "+14377274621",          // used for "Text us" and call links
+  phoneShown: "437-727-4621",
+  email: "contact@alimalikbusiness.ca", // where booking requests go
+  rate: 40,                       // dollars per hour
+  // Free Web3Forms access key: paste it here and every request is emailed to you right away.
+  // Get one at web3forms.com (enter contact@alimalikbusiness.ca, the key arrives by email). See README.
+  web3formsKey: "4d71fbd9-d1a9-4d4b-a47b-3a1635586845",
+  // A copy of every request for whoever answers leads (Nayalash). His own free Web3Forms key,
+  // made at web3forms.com with nayalash@alimalikbusiness.ca. Leave empty to send to the key above only.
+  copyKey: "",
+  copyEmail: "nayalash@alimalikbusiness.ca", // also copied on the "Send by email" fallback
+  // Backup only, if you'd rather use another form service: paste its form address, for example
+  // a free Formspree form like "https://formspree.io/f/abcd1234". Ignored while web3formsKey is filled in.
+  formEndpoint: "",
+  offer: { percent: 15, endsOn: "2027-01-10" }, // winter break offer, last day to book
+  // Free assessment times (24-hour clock, Mississauga time). 0 = Sunday ... 6 = Saturday
+  slots: { 0: ["14:00", "15:00"], 1: ["18:30", "19:30"], 2: ["18:30", "19:30"], 3: ["18:30", "19:30"], 4: ["18:30", "19:30"], 6: ["14:00", "15:00"] },
+  daysAhead: 14,
+  closed: ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const money = n => "$" + (Math.round(n * 100) / 100).toLocaleString("en-CA", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const today = new Date();
+$("#yr").textContent = today.getFullYear();
+
+/* ---------- winter offer ---------- */
+const offerEnd = new Date(CONFIG.offer.endsOn + "T23:59:59");
+const offerOn = today <= offerEnd;
+if (offerOn) {
+  $("#offerBar").hidden = false;
+  const days = Math.ceil((offerEnd - today) / 864e5);
+  $("#offerLeft").textContent = days <= 1 ? "Last day to book" : `${days} days left to book`;
+}
+
+/* ---------- at home / online tabs ---------- */
+const tabs = $$('[role="tab"]');
+function pickTab(t) {
+  tabs.forEach(b => {
+    const on = b === t;
+    b.setAttribute("aria-selected", on);
+    b.tabIndex = on ? 0 : -1;
+    $("#" + b.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pickTab(t));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      pickTab(n); n.focus();
+    }
+  });
+});
+
+/* ---------- what we teach ---------- */
+const TOPICS = {
+  k2: [
+    ["Reading", ["Letter sounds and blending", "Sight words", "Reading short books out loud", "Talking about what happened"]],
+    ["Writing", ["Holding a pencil and forming letters", "Writing a full sentence", "Capitals and periods", "Simple spelling patterns"]],
+    ["Math", ["Counting and number sense to 100", "Adding and taking away", "Shapes and patterns", "Telling time and money"]]
+  ],
+  g35: [
+    ["Reading", ["Reading longer passages smoothly", "Main idea and details", "Answering \"how do you know?\"", "New vocabulary"]],
+    ["Writing", ["Paragraphs with a clear point", "Retelling and summaries", "Spelling and grammar", "Neat, readable work"]],
+    ["Math", ["Times tables and division facts", "Fractions", "Word problems", "Multi-digit adding and subtracting"]]
+  ],
+  g68: [
+    ["Reading", ["Novels and non-fiction", "Making inferences", "Finding evidence in the text", "Test-style questions"]],
+    ["Writing", ["Essays and reports", "Planning before writing", "Editing their own work", "Book and research projects"]],
+    ["Math", ["Fractions, decimals and percents", "Ratios and integers", "Early algebra", "Geometry and data"]]
+  ],
+  g910: [
+    ["English", ["Novels, short stories and poetry", "Essays with a clear thesis", "Practice for the Grade 10 literacy test", "Reading for tests and exams"]],
+    ["Writing", ["Planning and structuring essays", "Quoting and explaining evidence", "Editing for grammar and flow", "Lab reports and assignments"]],
+    ["Math", ["Linear relations and graphing", "Algebra and equations", "Quadratics (Grade 10)", "Trigonometry basics (Grade 10)"]]
+  ]
+};
+function showBand(band) {
+  $$(".grade-pick button").forEach(b => b.setAttribute("aria-checked", b.dataset.band === band));
+  $("#topics").innerHTML = TOPICS[band].map(([h, items]) =>
+    `<div class="topic"><h3>${h}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+}
+$$(".grade-pick button").forEach(b => b.addEventListener("click", () => showBand(b.dataset.band)));
+showBand("k2");
+
+/* ---------- price calculator ---------- */
+const LENGTHS = { home: [2, 2.5, 3], online: [1] };
+let perWeek = 1;
+const hrs = h => (h === 1 ? "1 hour" : `${h} hours`);
+function fillLengths() {
+  const where = $('input[name="where"]:checked').value;
+  const sel = $("#len");
+  const prev = parseFloat(sel.value);
+  sel.innerHTML = LENGTHS[where].map(h => `<option value="${h}">${hrs(h)}</option>`).join("");
+  if (LENGTHS[where].includes(prev)) sel.value = prev;
+  sel.disabled = LENGTHS[where].length === 1;
+}
+function calc() {
+  const len = parseFloat($("#len").value);
+  const pack = parseInt($('input[name="pack"]:checked').value, 10);
+  const full = pack * len * CONFIG.rate;
+  const pay = offerOn ? full * (1 - CONFIG.offer.percent / 100) : full;
+  $("#perWeek").textContent = perWeek;
+  $("#total").textContent = money(pay);
+  $("#was").hidden = !offerOn;
+  $("#was").textContent = money(full);
+  $("#detail").textContent = `${pack} lessons of ${hrs(len)} at ${money(CONFIG.rate)} an hour.`;
+  const weeks = pack / perWeek;
+  const w = Math.max(1, Math.round(weeks));
+  const weekWord = Number.isInteger(weeks) ? `${weeks} week${weeks === 1 ? "" : "s"}` : `about ${w} week${w === 1 ? "" : "s"}`;
+  $("#weekly").innerHTML = `About <b>${money(perWeek * len * CONFIG.rate)} a week</b>${offerOn ? " at the regular price" : ""}, covering ${weekWord}.`;
+  $("#offerNote").hidden = !offerOn;
+}
+$$('input[name="where"]').forEach(r => r.addEventListener("change", () => { fillLengths(); calc(); }));
+$$('input[name="pack"]').forEach(r => r.addEventListener("change", calc));
+$("#len").addEventListener("change", calc);
+$("#perMinus").addEventListener("click", () => { perWeek = Math.max(1, perWeek - 1); calc(); });
+$("#perPlus").addEventListener("click", () => { perWeek = Math.min(3, perWeek + 1); calc(); });
+fillLengths(); calc();
+
+/* ---------- assessment booking ---------- */
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const nice = t => { const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+let chosen = { date: null, time: null };
+
+function buildDays() {
+  const out = [];
+  for (let i = 1; out.length < CONFIG.daysAhead && i < 40; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    if (!CONFIG.slots[d.getDay()] || CONFIG.closed.includes(iso(d))) continue;
+    out.push(d);
+  }
+  $("#days").innerHTML = out.map(d =>
+    `<button type="button" class="day" role="option" aria-selected="false" data-date="${iso(d)}" aria-label="${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`).join("");
+  $$(".day").forEach(b => b.addEventListener("click", () => pickDay(b)));
+  $("#times").innerHTML = `<p class="small muted" style="margin:6px 0 0">Choose a day to see open times.</p>`;
+}
+function pickDay(btn) {
+  $$(".day").forEach(b => b.setAttribute("aria-selected", b === btn));
+  chosen = { date: btn.dataset.date, time: null };
+  const d = new Date(btn.dataset.date + "T12:00:00");
+  $("#times").innerHTML = CONFIG.slots[d.getDay()].map(t =>
+    `<button type="button" class="time" aria-pressed="false" data-time="${t}">${nice(t)}</button>`).join("");
+  $$(".time").forEach(b => b.addEventListener("click", () => {
+    $$(".time").forEach(x => x.setAttribute("aria-pressed", x === b));
+    chosen.time = b.dataset.time;
+    $("#formError").textContent = "";
+  }));
+}
+buildDays();
+
+function readForm() {
+  const f = $("#bookForm");
+  const v = n => (f.elements[n].value || "").trim();
+  const d = chosen.date && chosen.time ? new Date(chosen.date + "T12:00:00") : null;
+  return {
+    when: d ? `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()} at ${nice(chosen.time)}` : "",
+    grade: v("grade"), where: v("where"),
+    subjects: $$('input[name="subject"]:checked').map(c => c.value).join(", "),
+    name: v("name"), area: v("area"), phone: v("phone"), email: v("email"), notes: v("notes")
+  };
+}
+function message(r) {
+  return [
+    `Hi BrightSteps, I'd like a free assessment.`,
+    ``,
+    `Time: ${r.when}`,
+    `Child's grade: ${r.grade}`,
+    `Help with: ${r.subjects || "not sure yet"}`,
+    `Lessons: ${r.where}${r.area ? " (" + r.area + ")" : ""}`,
+    `Name: ${r.name}`,
+    r.phone ? `Phone: ${r.phone}` : "",
+    r.email ? `Email: ${r.email}` : "",
+    r.notes ? `Notes: ${r.notes}` : ""
+  ].filter(Boolean).join("\n");
+}
+
+/* ---------- send the request to your inbox ----------
+   With a Web3Forms access key, every request is emailed to you the moment it's sent.
+   Without one (or if the internet fails), the visitor gets "Send by email" and "Send by text" buttons instead. */
+async function sendOnline(subject, fromName, f) {
+  const keys = [CONFIG.web3formsKey, CONFIG.copyKey].map(k => (k || "").trim()).filter(Boolean);
+  const targets = keys.length ? keys.map(k => ["https://api.web3forms.com/submit", k]) : CONFIG.formEndpoint ? [[CONFIG.formEndpoint, ""]] : [];
+  if (!targets.length) return false;
+  const post = async ([url, key]) => {
+    const data = { subject, _subject: subject, from_name: fromName, name: f.name, phone: f.phone || "not given", message: f.body };
+    if (key) data.access_key = key;
+    if (f.email) { data.email = f.email; data.replyto = f.email; }
+    try {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const out = await res.json().catch(() => ({}));
+      return res.ok && out.success !== false;
+    } catch (_) { return false; }
+  };
+  const results = await Promise.all(targets.map(post));
+  return results[0]; // the first key (your inbox) decides; the copy is best effort
+}
+function busy(form, on) {
+  const b = form.querySelector('button[type="submit"]');
+  if (!b.dataset.label) b.dataset.label = b.textContent;
+  b.disabled = on; b.textContent = on ? "Sending..." : b.dataset.label;
+}
+
+$("#bookForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!chosen.date || !chosen.time) {
+    $("#formError").textContent = !chosen.date ? "Please pick a day." : "Please pick a time.";
+    return;
+  }
+  const r = readForm();
+  const err = !r.grade ? "Please choose your child's grade." :
+    !r.name ? "Please add your name." :
+    !r.phone && !r.email ? "Please add a phone number or email so we can confirm." :
+    r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email) ? "Please check your email address. It looks incomplete." : "";
+  if (err) { $("#formError").textContent = err; return; }
+  $("#formError").textContent = "";
+  const body = message(r);
+
+  const subject = `Free assessment request: ${r.grade}, ${r.when}`;
+  busy(e.target, true);
+  const sent = await sendOnline(subject, "BrightSteps website", { name: r.name, phone: r.phone, email: r.email, body });
+  busy(e.target, false);
+  if (sent) {
+    showDone(`Thanks, ${r.name.split(" ")[0]}. We've got your request for ${r.when}. We'll confirm by ${r.phone ? "text" : "email"} soon.`, []);
+    return;
+  }
+  showDone(`Your request for ${r.when} is ready. Send it by email or text and we'll confirm the time.`, [
+    `<a class="btn full" href="mailto:${CONFIG.email}?${CONFIG.copyEmail ? `cc=${encodeURIComponent(CONFIG.copyEmail)}&` : ""}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">Send by email</a>`,
+    `<a class="btn ghost full" href="sms:${CONFIG.phone}?&body=${encodeURIComponent(body)}">Send by text</a>`
+  ]);
+});
+function showDone(text, actions) {
+  $("#bookForm").hidden = true;
+  $("#sentText").textContent = text;
+  $("#sentActions").innerHTML = actions.join("");
+  $("#sent").hidden = false;
+  $("#sent").focus();
+}
+$("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
