@@ -19,7 +19,9 @@ const CONFIG = {
   // Free assessment times (24-hour clock, Mississauga time). 0 = Sunday ... 6 = Saturday
   slots: { 0: ["14:00", "15:00"], 1: ["18:30", "19:30"], 2: ["18:30", "19:30"], 3: ["18:30", "19:30"], 4: ["18:30", "19:30"], 6: ["14:00", "15:00"] },
   daysAhead: 14,
-  closed: ["2026-12-24"] // days with no assessment times
+  closed: ["2026-12-24"], // days with no assessment times
+  // Single times already booked or held, as "date time". A day with nothing left disappears from the form.
+  taken: ["2026-12-27 14:00", "2026-12-28 18:30", "2026-12-28 19:30"]
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -158,11 +160,14 @@ const MONFULL = ["January", "February", "March", "April", "May", "June", "July",
 const nice = t => { const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 let chosen = { date: null, time: null };
 
+const openTimes = d => CONFIG.closed.includes(iso(d)) ? [] :
+  (CONFIG.slots[d.getDay()] || []).filter(t => !CONFIG.taken.includes(`${iso(d)} ${t}`));
+
 function buildDays() {
   const out = [];
   for (let i = 1; out.length < CONFIG.daysAhead && i < 40; i++) {
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-    if (!CONFIG.slots[d.getDay()] || CONFIG.closed.includes(iso(d))) continue;
+    if (!openTimes(d).length) continue;
     out.push(d);
   }
   $("#days").innerHTML = out.map(d =>
@@ -176,7 +181,7 @@ function pickDay(btn) {
   $("#picked").hidden = true;
   clearError("days");
   const d = new Date(btn.dataset.date + "T12:00:00");
-  $("#times").innerHTML = CONFIG.slots[d.getDay()].map(t =>
+  $("#times").innerHTML = openTimes(d).map(t =>
     `<button type="button" class="time" aria-pressed="false" data-time="${t}">${nice(t)}</button>`).join("");
   $$(".time").forEach(b => b.addEventListener("click", () => {
     $$(".time").forEach(x => x.setAttribute("aria-pressed", x === b));
