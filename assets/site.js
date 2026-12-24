@@ -19,7 +19,7 @@ const CONFIG = {
   // Free assessment times (24-hour clock, Mississauga time). 0 = Sunday ... 6 = Saturday
   slots: { 0: ["14:00", "15:00"], 1: ["18:30", "19:30"], 2: ["18:30", "19:30"], 3: ["18:30", "19:30"], 4: ["18:30", "19:30"], 6: ["14:00", "15:00"] },
   daysAhead: 14,
-  closed: ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]
+  closed: ["2026-12-24"] // days with no assessment times
 };
 
 const $ = (s, el = document) => el.querySelector(s);
