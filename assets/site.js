@@ -19,7 +19,7 @@ const CONFIG = {
   // Free assessment times (24-hour clock, Mississauga time). 0 = Sunday ... 6 = Saturday
   slots: { 0: ["14:00", "15:00"], 1: ["18:30", "19:30"], 2: ["18:30", "19:30"], 3: ["18:30", "19:30"], 4: ["18:30", "19:30"], 6: ["14:00", "15:00"] },
   daysAhead: 14,
-  closed: ["2026-12-24"], // days with no assessment times
+  closed: ["2026-12-24", "2027-01-14", "2027-02-11", "2027-03-11", "2027-04-08", "2027-05-13", "2027-06-10"], // days with no assessment times
   // Single times already booked or held, as "date time". A day with nothing left disappears from the form.
   taken: ["2026-12-27 14:00", "2026-12-28 18:30", "2026-12-28 19:30"]
 };
