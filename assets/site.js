@@ -39,6 +39,9 @@ if (offerOn && $("#offerBar")) {
   $("#offerLeft").textContent = days <= 1 ? "Last day to book" : `${days} days left to book`;
 }
 
+/* ---------- dated notices: hide a section after its data-until day ---------- */
+$$("[data-until]").forEach(el => { if (today > new Date(el.dataset.until + "T23:59:59")) el.hidden = true; });
+
 /* ---------- header: solid on scroll, mobile menu ---------- */
 const header = $(".top");
 const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 8);

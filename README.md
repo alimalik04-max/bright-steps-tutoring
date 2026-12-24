@@ -27,6 +27,7 @@ Everything that changes often is at the top of `assets/site.js`, in `CONFIG`:
 - **Assessment times:** `slots`. Days are numbers, 0 is Sunday and 6 is Saturday. Times use the 24-hour clock, so 6:30 PM is `"18:30"`.
 - **Days off:** add dates to `closed`, like `"2027-03-14"`.
 - **Winter offer:** `offer.endsOn`. The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
+- **Dated notices:** a section with `data-until="2027-02-05"` hides itself after that day. The Grade 9 math test notice on the home page uses this.
 - **What we teach:** the `TOPICS` list in `site.js`.
 
 The menu, footer and offer banner are repeated at the top and bottom of each page. If you change one, change it in all five pages.
