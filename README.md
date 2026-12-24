@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `faq.html` | Questions parents ask |
 | `assets/style.css` | Colours, fonts and layout (colours are at the top) |
 | `assets/site.js` | Prices, assessment times, the offer, and the booking form |
+| `assets/photos/` | The photos on the pages, and `CREDITS.md` with where each came from |
 | `assets/favicon.svg` | The little stair icon in the browser tab |
 | `CNAME` | The web address GitHub Pages should use |
 | `404.html` | Page shown for a broken link |
@@ -69,4 +70,4 @@ It's a good idea to also verify alimalikbusiness.ca under your GitHub profile Se
 
 - Read "A note from Ali" on the home page. It is written in your voice and needs your check.
 - Check the cancellation rule in the FAQ (24 hours notice).
-- No student names, photos or work are on the page. Keep it that way unless a parent agrees in writing.
+- No student names, photos or work are on the page. Keep it that way unless a parent agrees in writing. The photos are free stock photos, listed in `assets/photos/CREDITS.md`, and none of them show BrightSteps students or tutors. Don't caption them as if they do.
