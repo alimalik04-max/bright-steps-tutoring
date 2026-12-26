@@ -197,6 +197,10 @@ if ($("#bookForm")) {
   const w = new URLSearchParams(location.search).get("where");
   const map = { home: "At home in Mississauga", online: "Online" };
   if (map[w]) $("#bookForm").elements.where.value = map[w];
+  // book.html?grade=4 (from a grade's resources page) fills in the grade
+  const g = new URLSearchParams(location.search).get("grade");
+  const gradeName = g === "K" ? "Kindergarten" : "Grade " + g;
+  if (g && [...$("#bookForm").elements.grade.options].some(o => o.text === gradeName)) $("#bookForm").elements.grade.value = gradeName;
   // clear a field's message as soon as it's fixed
   $$("#bookForm input, #bookForm select, #bookForm textarea").forEach(el =>
     el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => clearError(el.name)));
