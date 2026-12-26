@@ -470,7 +470,7 @@ main { overflow-x: clip; }
 .nav-open .mobile-bar, body[data-page="book.html"] .mobile-bar { display: none; }
 .way-btn { margin-top: 24px; }
 .way { display: flex; flex-direction: column; }
-.way .ticks { flex: 1; }
+.way .ticks { flex: 1; align-content: start; }
 .way-btn { align-self: flex-start; }
 
 /* ---------- photos ---------- */
