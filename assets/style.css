@@ -546,3 +546,6 @@ main { overflow-x: clip; }
   .link-row .btn { white-space: normal; line-height: 1.25; padding-block: 10px; text-align: center; }
   .link-row:not(.step-row) .btn { width: 100%; }
 }
+.lessons-to-resources { margin: 24px 0 20px; }
+.brand svg { flex: none; }
+@media (min-width: 901px) and (max-width: 980px) { .nav a { padding-inline: 8px; } }
