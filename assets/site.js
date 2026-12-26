@@ -160,6 +160,21 @@ const MONFULL = ["January", "February", "March", "April", "May", "June", "July",
 const nice = t => { const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 let chosen = { date: null, time: null };
 
+/* The visitor's own time for a Mississauga time, or "" when their clock matches ours. */
+function visitorTime(date, time) {
+  try {
+    const parts = z => Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: z, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(at).map(p => [p.type, p.value]));
+    const wall = p => Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+    const want = new Date(`${date}T${time}:00Z`).getTime();
+    let at = new Date(want);
+    at = new Date(want + (want - wall(parts("America/Toronto"))));
+    const here = parts(undefined);
+    if (wall(here) === want) return "";
+    const d = new Date(wall(here));
+    return `${DAYFULL[d.getUTCDay()]}, ${MONFULL[d.getUTCMonth()]} ${d.getUTCDate()} at ${nice(`${here.hour}:${here.minute}`)}`;
+  } catch (_) { return ""; }
+}
+
 const openTimes = d => CONFIG.closed.includes(iso(d)) ? [] :
   (CONFIG.slots[d.getDay()] || []).filter(t => !CONFIG.taken.includes(`${iso(d)} ${t}`));
 
@@ -186,8 +201,9 @@ function pickDay(btn) {
   $$(".time").forEach(b => b.addEventListener("click", () => {
     $$(".time").forEach(x => x.setAttribute("aria-pressed", x === b));
     chosen.time = b.dataset.time;
+    const mine = visitorTime(chosen.date, chosen.time);
     clearError("days");
-    $("#picked").textContent = `${DAYFULL[d.getDay()]}, ${MONFULL[d.getMonth()]} ${d.getDate()} at ${nice(chosen.time)}. About 30 minutes, online.`;
+    $("#picked").textContent = `${DAYFULL[d.getDay()]}, ${MONFULL[d.getMonth()]} ${d.getDate()} at ${nice(chosen.time)}${mine ? " in Mississauga" : ""}. ${mine ? `That's ${mine} where you are. ` : ""}About 30 minutes, online.`;
     $("#picked").hidden = false;
   }));
 }
@@ -237,6 +253,7 @@ function readForm() {
   const v = n => (f.elements[n].value || "").trim();
   const d = chosen.date && chosen.time ? new Date(chosen.date + "T12:00:00") : null;
   return {
+    whenThere: d ? visitorTime(chosen.date, chosen.time) : "",
     when: d ? `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()} at ${nice(chosen.time)}` : "",
     grade: v("grade"), where: v("where"),
     subjects: $$('input[name="subject"]:checked').map(c => c.value).join(", "),
@@ -247,7 +264,8 @@ function message(r) {
   return [
     `Hi BrightSteps, I'd like a free assessment.`,
     ``,
-    `Time: ${r.when}`,
+    `Time: ${r.when}${r.whenThere ? " (Mississauga time)" : ""}`,
+    r.whenThere ? `Their time: ${r.whenThere}` : "",
     `Child's grade: ${r.grade}`,
     `Help with: ${r.subjects || "not sure yet"}`,
     `Lessons: ${r.where}${r.area ? " (" + r.area + ")" : ""}`,
