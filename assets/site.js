@@ -15,7 +15,7 @@ const CONFIG = {
   // Backup only, if you'd rather use another form service: paste its form address, for example
   // a free Formspree form like "https://formspree.io/f/abcd1234". Ignored while web3formsKey is filled in.
   formEndpoint: "",
-  offer: { percent: 15, endsOn: "2027-01-10" }, // winter break offer, last day to book
+  offer: { percent: 15, endsOn: "2027-01-10", maxLessons: 8 }, // winter break offer: last day to book, and the most lessons it covers
   // Free assessment times (24-hour clock, Mississauga time). 0 = Sunday ... 6 = Saturday
   slots: { 0: ["14:00", "15:00"], 1: ["18:30", "19:30"], 2: ["18:30", "19:30"], 3: ["18:30", "19:30"], 4: ["18:30", "19:30"], 6: ["14:00", "15:00"] },
   daysAhead: 14,
@@ -122,9 +122,12 @@ function fillLengths() {
 let lastTotal = "";
 function calc() {
   const len = lenNow();
-  const pack = parseInt($('input[name="pack"]:checked').value, 10);
-  const full = pack * len * CONFIG.rate;
-  const pay = offerOn ? full * (1 - CONFIG.offer.percent / 100) : full;
+  const weeks = parseInt($('input[name="weeks"]:checked').value, 10);
+  const lessons = weeks * perWeek;
+  const each = len * CONFIG.rate;
+  const full = lessons * each;
+  const offerLessons = Math.min(lessons, CONFIG.offer.maxLessons); // the offer stops after this many lessons
+  const pay = offerOn ? full - offerLessons * each * CONFIG.offer.percent / 100 : full;
   $("#perWeek").textContent = perWeek;
   $("#perWord").textContent = perWeek === 1 ? "lesson a week" : "lessons a week";
   $("#perMinus").disabled = perWeek <= 1;
@@ -137,16 +140,14 @@ function calc() {
   lastTotal = total.textContent;
   $("#was").hidden = !offerOn;
   $("#was").textContent = money(full);
-  $("#detail").textContent = `${pack} lessons of ${hrs(len)} at ${money(CONFIG.rate)} an hour.`;
-  const weeks = pack / perWeek;
-  const w = Math.max(1, Math.round(weeks));
-  const weekWord = Number.isInteger(weeks) ? `${weeks} week${weeks === 1 ? "" : "s"}` : `about ${w} week${w === 1 ? "" : "s"}`;
-  $("#weekly").innerHTML = `About <b>${money(perWeek * len * CONFIG.rate)} a week</b>${offerOn ? " at the regular price" : ""}, covering ${weekWord}.`;
+  $("#detail").textContent = `${lessons} lessons of ${hrs(len)} at ${money(CONFIG.rate)} an hour.`;
+  $("#weekly").innerHTML = `That's <b>${money(perWeek * each)} a week</b>${offerOn ? " at the regular price" : ""}, for ${weeks} weeks.`;
+  $("#offerNote").textContent = `Winter break price: ${CONFIG.offer.percent}% off ${lessons > offerLessons ? `the first ${offerLessons} lessons` : "this first payment"} when you book by January 10.`;
   $("#offerNote").hidden = !offerOn;
 }
 if ($("#calc")) {
   $$('input[name="where"]').forEach(r => r.addEventListener("change", () => { fillLengths(); calc(); }));
-  $$('input[name="pack"]').forEach(r => r.addEventListener("change", calc));
+  $$('input[name="weeks"]').forEach(r => r.addEventListener("change", calc));
   $("#perMinus").addEventListener("click", () => { perWeek = Math.max(1, perWeek - 1); calc(); });
   $("#perPlus").addEventListener("click", () => { perWeek = Math.min(3, perWeek + 1); calc(); });
   fillLengths(); calc();
