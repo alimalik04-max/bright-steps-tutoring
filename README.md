@@ -12,6 +12,8 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `prices.html` | Price calculator, what's included, paying and cancelling |
 | `book.html` | The free assessment booking form |
 | `faq.html` | Questions parents ask |
+| `resources.html` | Free resources: a card for each grade and tips for reading at home |
+| `kindergarten.html`, `grade-1.html` to `grade-10.html` | One page for each grade: curriculum, books, practice questions and free websites |
 | `assets/style.css` | Colours, fonts and layout (colours are at the top) |
 | `assets/site.js` | Prices, assessment times, the offer, and the booking form |
 | `assets/photos/` | The photos on the pages, and `CREDITS.md` with where each came from |
@@ -27,11 +29,20 @@ Everything that changes often is at the top of `assets/site.js`, in `CONFIG`:
 - **Assessment times:** `slots`. Days are numbers, 0 is Sunday and 6 is Saturday. Times use the 24-hour clock, so 6:30 PM is `"18:30"`.
 - **Days off:** add dates to `closed`, like `"2027-03-14"`.
 - **Booked or held times:** add the date and time to `taken`, like `"2027-03-14 18:30"`. The form can't see your calendar, so add each booking here. Take it out if the time opens up again.
-- **Winter offer:** `offer.endsOn`. The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
+- **Winter offer:** `offer.endsOn`. It covers at most the first 8 lessons (`offer.maxLessons`). The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
 - **Dated notices:** a section with `data-until="2027-02-05"` hides itself after that day. The Grade 9 math test notice on the home page uses this.
 - **What we teach:** the `TOPICS` list in `site.js`.
 
-The menu, footer and offer banner are repeated at the top and bottom of each page. If you change one, change it in all five pages.
+The menu, footer and offer banner are repeated at the top and bottom of each page. If you change one, change it in every `.html` page.
+
+## Grade pages
+
+All 11 grade pages have the same four parts: What they learn, Books, Practice and Free websites. To change one, open that grade's file and edit the text.
+
+- **Books:** each book is one `<li class="pick">` block with a title, author, a line about it and a link. Link only to a publisher, a library or a site that is allowed to share the book.
+- **Curriculum:** in our own words, checked against dcp.edu.gov.on.ca on December 26, 2026. Check it again each August. Ontario has replaced its Kindergarten and Grade 1 to 9 courses in recent years, and Grade 10 still uses the older English and math courses.
+- **Practice questions:** written for this site. Work out the answer again if you change a question.
+- **Booking button:** `book.html?grade=4` opens the booking form with Grade 4 already chosen.
 
 ## Being found on Google
 
