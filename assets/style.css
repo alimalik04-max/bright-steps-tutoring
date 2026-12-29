@@ -549,3 +549,15 @@ main { overflow-x: clip; }
 .lessons-to-resources { margin: 24px 0 20px; }
 .brand svg { flex: none; }
 @media (min-width: 901px) and (max-width: 980px) { .nav a { padding-inline: 8px; } }
+
+/* ---------- links to the games and the level check ---------- */
+.play-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.play-cards a { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 128px; padding: 24px 78px 24px 28px; border-radius: var(--radius); background: var(--sun-soft); text-decoration: none; transition: transform .3s var(--ease); }
+.play-cards li + li a { background: var(--sage-soft); }
+.play-cards a:hover { transform: translateY(-2px); }
+.play-cards .gr { font-family: var(--serif); font-size: 28px; font-weight: 500; line-height: 1.2; font-variation-settings: "SOFT" 100, "opsz" 30; }
+.play-cards .d { color: var(--ink-2); font-size: 16px; line-height: 1.45; margin-top: 4px; }
+.play-cards .arr { position: absolute; right: 24px; top: 50%; width: 40px; height: 40px; margin-top: -20px; padding: 11px; border-radius: 50%; background: #fff; color: var(--sun-ink); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.play-row { margin-top: 26px; }
+@media (max-width: 760px) { .play-cards { grid-template-columns: 1fr; gap: 12px; } }
+@media (min-width: 901px) and (max-width: 1080px) { .nav a[href="index.html"] { display: none; } .nav a { padding-inline: 10px; } } /* the logo goes home too */

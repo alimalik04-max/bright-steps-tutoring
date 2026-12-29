@@ -14,6 +14,11 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `faq.html` | Questions parents ask |
 | `resources.html` | Free resources: a card for each grade and tips for reading at home |
 | `kindergarten.html`, `grade-1.html` to `grade-10.html` | One page for each grade: curriculum, books, practice questions and free websites |
+| `games.html` | Learning games for kids: pick a grade, then a game |
+| `level-check.html` | The quick level check for parents, ending with the booking button |
+| `assets/games-words.js` | Every word, story and sentence in the games |
+| `assets/games.js`, `assets/games.css` | How the games work and look |
+| `assets/level-check.js` | The level check questions, and how it works |
 | `assets/style.css` | Colours, fonts and layout (colours are at the top) |
 | `assets/site.js` | Prices, assessment times, the offer, and the booking form |
 | `assets/photos/` | The photos on the pages, and `CREDITS.md` with where each came from |
@@ -43,6 +48,15 @@ All 11 grade pages have the same four parts: What they learn, Books, Practice an
 - **Curriculum:** in our own words, checked against dcp.edu.gov.on.ca on December 26, 2026. Check it again each August. Ontario has replaced its Kindergarten and Grade 1 to 9 courses in recent years, and Grade 10 still uses the older English and math courses.
 - **Practice questions:** written for this site. Work out the answer again if you change a question.
 - **Booking button:** `book.html?grade=4` opens the booking form with Grade 4 already chosen.
+
+## Games and level check
+
+- **Change the words:** edit `assets/games-words.js`. The top of the file explains each list. In stories and questions, put the right answer first, and the page shuffles them.
+- **Change the level check:** edit `CHECKS` at the top of `assets/level-check.js`. Each grade has five English questions, then five math questions.
+- **Links with a grade:** `games.html?grade=5` and `level-check.html?grade=5` open with Grade 5 chosen. Add `#typing`, `#spelling`, `#reading`, `#sentences` or `#math` to open one game.
+- **Privacy:** the games ask for no names and send nothing. Stars are saved only in the browser on that device. Keep student names out of the words and stories.
+- **The voice:** spelling uses the English voice built into the phone or computer. If there isn't one, the game shows the word for a moment instead.
+- **Wording:** the level check is practice, so don't describe its result as a formal assessment or an official grade level.
 
 ## Being found on Google
 
