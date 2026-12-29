@@ -143,8 +143,6 @@
 .day-word { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
 .day-means { font-weight: 600; }
 .day-line { color: var(--ink-2); }
-.for-parents { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--paper-2); }
-.for-parents p { margin: 0; flex: 1 1 280px; }
 .room { padding-block: 20px 48px; }
 .room-top { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-bottom: 18px; }
 .room-top h1 { font-size: clamp(26px, 3.6vw, 40px); margin: 0; }
@@ -190,6 +188,9 @@
 .pad .key { grid-column: auto; min-height: 56px; font-size: 23px; }
 .pad .word-key { font-size: 16px; }
 
+.g-more { width: 100%; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+
+
 /* ---------- level check result ---------- */
 .g-done h4 { font-family: var(--serif); font-size: 23px; font-weight: 600; margin: 8px 0 12px; }
 .tally { display: flex; gap: 16px; margin-bottom: 20px; }
@@ -223,7 +224,6 @@
   .tile-d { grid-column: 2; margin: 0; align-self: start; font-size: 15px; }
   .tile-stars { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 0; min-height: 0; max-width: 64px; }
   .tile-stars .star { width: 15px; height: 15px; }
-  .for-parents .btn { width: 100%; }
   .room { padding-top: 10px; }
   .room-top { margin-bottom: 12px; gap: 8px 10px; }
   .room-top h1 { font-size: 22px; }
@@ -249,3 +249,4 @@ body[data-page="games.html"] .offer-bar, body[data-page="games.html"] .mobile-ba
   .g-btns .btn svg { display: none; }
 }
 @media (max-width: 380px) { .check-book { padding: 22px 14px; } .check-book .btn { padding-left: 18px; gap: 8px; font-size: 15.5px; } }
+@media (max-width: 380px) { .g-actions .btn { white-space: normal; line-height: 1.25; text-align: center; } }

@@ -54,6 +54,7 @@ All 11 grade pages have the same four parts: What they learn, Books, Practice an
 - **Change the words:** edit `assets/games-words.js`. The top of the file explains each list. In stories and questions, put the right answer first, and the page shuffles them.
 - **Change the level check:** edit `CHECKS` at the top of `assets/level-check.js`. Each grade has five English questions, then five math questions.
 - **Links with a grade:** `games.html?grade=5` and `level-check.html?grade=5` open with Grade 5 chosen. Add `#typing`, `#spelling`, `#reading`, `#sentences` or `#math` to open one game.
+- **How the pages connect:** the menu, footer, home, Resources and grade pages lead to the games. Each game ends with a button to that grade's page, and the level check ends with the booking button.
 - **Privacy:** the games ask for no names and send nothing. Stars are saved only in the browser on that device. Keep student names out of the words and stories.
 - **The voice:** spelling uses the English voice built into the phone or computer. If there isn't one, the game shows the word for a moment instead.
 - **Wording:** the level check is practice, so don't describe its result as a formal assessment or an official grade level.

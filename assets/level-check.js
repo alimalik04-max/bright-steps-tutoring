@@ -90,7 +90,8 @@ function done() {
   const a = el("a", "btn lg", `Book a free assessment ${ARROW}`); a.href = `book.html?grade=${grade}`;
   book.append(a); d.append(book);
   const row = el("div", "g-actions"), more = el("a", "btn ghost", `${name(grade)} resources`); more.href = file(grade);
-  row.append(more, button("Check again", "ghost", () => ready(grade)));
+  const play = el("a", "btn ghost", `${name(grade)} games`); play.href = `games.html?grade=${grade}`;
+  row.append(play, more, button("Check again", "ghost", () => ready(grade)));
   d.append(row, el("p", "small muted", "This is a short practice check. It isn't a formal assessment or an official grade level. The answers stay on this page."));
   box.innerHTML = ""; box.append(d); h.focus({ preventScroll: true }); show();
 }

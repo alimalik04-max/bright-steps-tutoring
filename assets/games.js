@@ -14,6 +14,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const ARROW = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg>';
 const gradeWord = g => (g === "K" ? "Kindergarten" : "Grade " + g);
 const GRADES = ["K", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(String);
+const gradeFile = g => (g === "K" ? "kindergarten.html" : `grade-${g}.html`);
 const stage = $("#stage");
 let grade = null;
 
@@ -141,6 +142,9 @@ function finish(box, n, title, text) {
   const h = el("h3", "", title); h.tabIndex = -1;
   d.append(h, el("p", "", `<span class="sr">${starWord(n)}. </span>${text}`));
   box.append(d);
+  // under the game's own buttons: where to go next
+  const more = el("div", "g-more", `<div class="g-actions"><a class="btn ghost" href="#games">Pick another game</a><a class="btn ghost" href="${gradeFile(grade)}">${gradeWord(grade)} books and practice</a></div>`);
+  queueMicrotask(() => d.append(more));
   requestAnimationFrame(() => requestAnimationFrame(() => c.go(8)));
   h.focus({ preventScroll: true });
   const r = box.getBoundingClientRect();
@@ -581,6 +585,7 @@ function hub() {
     const kind = GAMES[t.hash.slice(1)][2], n = typeof kind === "string" ? saved[kind][grade] || 0 : 0;
     t.querySelector(".tile-stars").innerHTML = typeof kind === "string" ? (n ? stars(n) + `<span class="sr">${starWord(n)}</span>` : "") : kind();
   });
+  $("#toGrade").textContent = `${gradeWord(grade)} resources`; $("#toGrade").href = gradeFile(grade); $("#toCheck").href = `level-check.html?grade=${grade}`;
   daily();
 }
 function route(first) {

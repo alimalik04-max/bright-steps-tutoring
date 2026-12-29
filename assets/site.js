@@ -325,7 +325,8 @@ $("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
   const sent = await sendOnline(subject, "BrightSteps website", { name: r.name, phone: r.phone, email: r.email, body });
   busy(e.target, false);
   if (sent) {
-    showDone("Request sent", `Thanks, ${r.name.split(" ")[0]}. We've got your request for ${r.when}. We'll confirm by ${r.phone ? "text" : "email"}, usually the same day.`, []);
+    showDone("Request sent", `Thanks, ${r.name.split(" ")[0]}. We've got your request for ${r.when}. We'll confirm by ${r.phone ? "text" : "email"}, usually the same day.`,
+      [`<a class="btn ghost full" href="games.html${r.grade ? "?grade=" + (r.grade === "Kindergarten" ? "K" : r.grade.replace(/\D/g, "")) : ""}">Play the learning games</a>`]);
     return;
   }
   showDone("Almost done", `Your request for ${r.when} is ready. Send it by email or text and we'll confirm the time.`, [
