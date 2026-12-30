@@ -37,11 +37,13 @@ const GROUP = {
   };
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (form.querySelector('[type="submit"]').disabled) return; // already sending
     clear();
     if (!v("grade")) return fail(["grade"], "Please choose your child's grade.");
     if (!v("name")) return fail(["name"], "Please add your name.");
     if (!v("phone") && !v("email")) return fail(["phone", "email"], "Please add a phone number or email so we can reply.");
-    if (v("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return fail(["email"], "Please check your email address. It looks incomplete.");
+    if (v("phone") && !PHONE_OK.test(v("phone"))) return fail(["phone"], "Please check your phone number. It looks incomplete.");
+    if (v("email") && !EMAIL_OK.test(v("email"))) return fail(["email"], "Please check your email address. It looks incomplete.");
     const help = $$('input[name="help"]:checked', form).map(c => c.value).join(", ");
     const lines = [
       closed ? "Hi BrightSteps, please tell me when the next small group starts." : "Hi BrightSteps, please save a spot for my child.",

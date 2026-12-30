@@ -19,9 +19,10 @@ const CONFIG = {
   // Free assessment times (24-hour clock, Mississauga time). 0 = Sunday ... 6 = Saturday
   slots: { 0: ["14:00", "15:00"], 1: ["18:30", "19:30"], 2: ["18:30", "19:30"], 3: ["18:30", "19:30"], 4: ["18:30", "19:30"], 6: ["14:00", "15:00"] },
   daysAhead: 14,
-  closed: ["2026-12-24", "2027-01-14", "2027-02-11", "2027-03-11", "2027-04-08", "2027-05-13", "2027-06-10"], // days with no assessment times
+  closed: ["2027-01-14", "2027-02-11", "2027-03-11", "2027-04-08", "2027-05-13", "2027-06-10"], // days with no assessment times
   // Single times already booked or held, as "date time". A day with nothing left disappears from the form.
-  taken: ["2026-12-27 14:00", "2026-12-28 18:30", "2026-12-28 19:30"]
+  taken: ["2026-12-30 18:30", "2026-12-30 19:30", "2027-01-02 14:00", "2027-01-02 15:00", "2027-01-03 14:00", "2027-01-03 15:00", "2027-01-04 18:30", "2027-01-04 19:30",
+    "2027-01-05 18:30", "2027-01-05 19:30", "2027-01-06 18:30", "2027-01-07 18:30", "2027-01-07 19:30"]
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -47,6 +48,7 @@ const monthDay = d => new Date(d + "T12:00:00").toLocaleDateString("en-CA", { mo
 
 /* ---------- dated notices: hide a section after its data-until day ---------- */
 $$("[data-until]").forEach(el => { if (today > new Date(el.dataset.until + "T23:59:59")) el.hidden = true; });
+$$("[data-from]").forEach(el => { el.hidden = today < new Date(el.dataset.from + "T00:00:00"); }); // and show one from its data-from day
 
 /* ---------- header: solid on scroll, mobile menu ---------- */
 const header = $(".top");
@@ -55,15 +57,42 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 const menuBtn = $("#menuBtn");
 if (menuBtn) {
   const setMenu = open => {
+    if (open) document.documentElement.style.setProperty("--menu-top", header.getBoundingClientRect().bottom + "px"); // below the logo, also when the offer bar is showing
+    $$("main, .foot, .offer-bar, .mobile-bar").forEach(el => { el.inert = open; }); // the page behind can't be reached while the menu covers it
     document.body.classList.toggle("nav-open", open);
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
-  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+  menuBtn.addEventListener("click", e => {
+    const open = menuBtn.getAttribute("aria-expanded") !== "true";
+    setMenu(open);
+    if (open && !e.detail) $("#nav a").focus(); // opened from the keyboard
+  });
   $$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("nav-open")) { setMenu(false); menuBtn.focus(); } });
   matchMedia("(min-width: 901px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 }
+
+/* ---------- phones: the bar at the bottom waits until you scroll, and steps aside for a form ---------- */
+const bar = $(".mobile-bar");
+if (bar) {
+  let busyHere = false;
+  const setBar = () => bar.classList.toggle("away", busyHere || scrollY < 240);
+  bar.style.transition = "none"; // no slide on the first screen
+  addEventListener("scroll", setBar, { passive: true }); setBar();
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = ""; }));
+  const form = $("#bookForm, #groupForm, #calc");
+  if (form && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { busyHere = e.isIntersecting; setBar(); }, { rootMargin: "0px 0px -90px 0px" }).observe(form);
+}
+
+/* ---------- computers without a texting app: a text link copies the number instead of doing nothing ---------- */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !/Mac|iPhone|iPad|Android/.test(navigator.userAgent)) document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="sms:"]');
+  if (!a || !navigator.clipboard) return;
+  e.preventDefault();
+  const was = a.innerHTML, tell = t => { a.textContent = t; setTimeout(() => { a.innerHTML = was; }, 2500); };
+  navigator.clipboard.writeText(CONFIG.phoneShown).then(() => tell("Number copied"), () => tell(CONFIG.phoneShown));
+});
 
 /* ---------- what we teach ---------- */
 const TOPICS = {
@@ -191,12 +220,12 @@ function buildDays() {
     out.push(d);
   }
   $("#days").innerHTML = out.map(d =>
-    `<button type="button" class="day" role="option" aria-selected="false" data-date="${iso(d)}" aria-label="${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`).join("");
+    `<button type="button" class="day" aria-pressed="false" data-date="${iso(d)}"><small>${DOW[d.getDay()]}</small> <b>${d.getDate()}</b> <small>${MON[d.getMonth()]}</small></button>`).join("");
   $$(".day").forEach(b => b.addEventListener("click", () => pickDay(b)));
-  $("#times").innerHTML = `<p class="hint">Choose a day to see open times.</p>`;
+  $("#times").innerHTML = out.length ? `<p class="hint">Choose a day to see open times.</p>` : `<p>There are no open times online right now. Call or text ${CONFIG.phoneShown} and we'll find one.</p>`;
 }
 function pickDay(btn) {
-  $$(".day").forEach(b => b.setAttribute("aria-selected", b === btn));
+  $$(".day").forEach(b => b.setAttribute("aria-pressed", b === btn));
   chosen = { date: btn.dataset.date, time: null };
   $("#picked").hidden = true;
   clearError("days");
@@ -245,7 +274,7 @@ function showError(name, text) {
   if (!label.querySelector(".field-hint")) label.insertAdjacentHTML("beforeend", `<span class="field-hint" data-for="${name}">${text}</span>`);
 }
 function clearError(name) {
-  const names = name === "phone" || name === "email" ? ["contact", "email"] : [name];
+  const names = name === "phone" || name === "email" ? ["contact", "phone", "email"] : [name];
   names.forEach(n => {
     $$(`.field-hint[data-for="${n}"]`).forEach(h => h.remove());
     if ($("#bookForm")) fieldEls(n).forEach(el => el && el.removeAttribute && el.removeAttribute("aria-invalid"));
@@ -281,6 +310,9 @@ function message(r) {
   ].filter(Boolean).join("\n");
 }
 
+const PHONE_OK = /^(?:\D*\d){7}/; // at least 7 digits, however they're written
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 /* ---------- send the request to your inbox ----------
    With a Web3Forms access key, every request is emailed to you the moment it's sent.
    Without one (or if the internet fails), the visitor gets "Send by email" and "Send by text" buttons instead. */
@@ -292,11 +324,12 @@ async function sendOnline(subject, fromName, f) {
     const data = { subject, _subject: subject, from_name: fromName, name: f.name, phone: f.phone || "not given", message: f.body };
     if (key) data.access_key = key;
     if (f.email) { data.email = f.email; data.replyto = f.email; }
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); // a stuck connection ends with the email and text buttons
     try {
-      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const res = await fetch(url, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
       const out = await res.json().catch(() => ({}));
       return res.ok && out.success !== false;
-    } catch (_) { return false; }
+    } catch (_) { return false; } finally { clearTimeout(t); }
   };
   const results = await Promise.all(targets.map(post));
   return results[0]; // the first key (your inbox) decides; the copy is best effort
@@ -309,6 +342,7 @@ function busy(form, on) {
 
 $("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
   e.preventDefault();
+  if (e.target.querySelector('[type="submit"]').disabled) return; // already sending
   $$(".field-hint").forEach(h => h.remove());
   $$('#bookForm [aria-invalid="true"]').forEach(el => el.removeAttribute("aria-invalid"));
   if (!chosen.date || !chosen.time) {
@@ -319,7 +353,8 @@ $("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
   const err = !r.grade ? ["grade", "Please choose your child's grade."] :
     !r.name ? ["name", "Please add your name."] :
     !r.phone && !r.email ? ["contact", "Please add a phone number or email so we can confirm."] :
-    r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email) ? ["email", "Please check your email address. It looks incomplete."] : null;
+    r.phone && !PHONE_OK.test(r.phone) ? ["phone", "Please check your phone number. It looks incomplete."] :
+    r.email && !EMAIL_OK.test(r.email) ? ["email", "Please check your email address. It looks incomplete."] : null;
   if (err) { showError(...err); return; }
   $("#formError").textContent = "";
   const body = message(r);
@@ -349,14 +384,15 @@ function showDone(title, text, actions) {
 }
 if ($("#again")) $("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
 
-/* ---------- gentle fade-in as sections scroll into view ---------- */
+/* ---------- gentle fade-in for what's further down the page. What's on screen is there from the start ---------- */
 (() => {
-  const els = $$("[data-reveal]");
-  if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach(el => el.classList.add("in")); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
-  els.forEach(el => io.observe(el));
+  if (!("IntersectionObserver" in window) || reduceMotion) return;
+  const io = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target: el }) => {
+    if (!isIntersecting) return;
+    io.unobserve(el); el.classList.add("show"); el.classList.remove("wait");
+    setTimeout(() => el.classList.remove("show"), 1500);
+  }), { rootMargin: "0px 0px -6% 0px" });
+  $$("[data-reveal]").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); } });
 })();
 
 /* ---------- live settings from the owner's hub (assets/settings.js) ---------- */
@@ -369,7 +405,16 @@ SiteSettings.start("brightsteps", v => {
   showOffer();
   if ($("#calc")) calc();
   if ($("#bookForm")) {
-    const { date, time } = chosen, still = date && openTimes(new Date(date + "T12:00:00")).includes(time);
-    if (!still) { const lost = date && time; buildDays(); chosen = { date: null, time: null }; $("#picked").hidden = !lost; if (lost) $("#picked").textContent = "That time was just taken. Please choose another one."; }
+    const { date, time } = chosen, left = date ? openTimes(new Date(date + "T12:00:00")) : [];
+    if (time ? left.includes(time) : left.length) return keepDay(date, time);
+    buildDays(); chosen = { date: null, time: null }; $("#picked").hidden = true;
+    if (date) $("#times").innerHTML = `<p class="hint">${time ? "That time was just taken." : "That day just filled up."} Please choose another one.</p>`;
   }
 });
+/* the day list changed while a parent was choosing: keep what they picked */
+function keepDay(date, time) {
+  const x = $("#days").scrollLeft; buildDays();
+  const b = $(`.day[data-date="${date}"]`); if (b) pickDay(b);
+  const t = time && $(`.time[data-time="${time}"]`); if (t) t.click();
+  $("#days").scrollLeft = x;
+}

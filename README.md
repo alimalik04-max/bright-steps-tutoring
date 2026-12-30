@@ -31,6 +31,8 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 
 ## Common changes
 
+**After changing any file in `assets/`, run `node tools/stamp.mjs`.** It updates the short code after each script and style address in the pages (`site.js?v=1a2b3c4d`), so a returning visitor never sees a new page with an old script.
+
 **Use the hub for the hourly price, the offer, assessment times, days off and booked times.** The "Admin login" link at the bottom of every page opens it, and it's private to the owner's Claude account. The hub saves to a public Google Sheet, and `assets/settings.js` reads it when a page opens. Never put names or private details in that sheet. If the sheet can't be read, the page uses `CONFIG` in `assets/site.js`, so keep that close to the hub's. Add `?check=settings` to a page's address to see at the bottom whether it's connected. Page titles and Google descriptions still mention $40: change those in the `.html` files after a price change. In a page's text, wrap a price that should follow the hub in `<span data-set="rate">$40</span>` (one hour) or `<span data-set="rate2">$80</span>` (two hours).
 
 These are the same settings at the top of `assets/site.js`, in `CONFIG`:
@@ -39,8 +41,8 @@ These are the same settings at the top of `assets/site.js`, in `CONFIG`:
 - **Assessment times:** `slots`. Days are numbers, 0 is Sunday and 6 is Saturday. Times use the 24-hour clock, so 6:30 PM is `"18:30"`.
 - **Days off:** add dates to `closed`, like `"2027-03-14"`.
 - **Booked or held times:** add the date and time to `taken`, like `"2027-03-14 18:30"`. The form can't see your calendar, so add each booking here. Take it out if the time opens up again.
-- **Winter offer:** `offer.endsOn`. It covers at most the first 8 lessons (`offer.maxLessons`). The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
-- **Dated notices:** a section with `data-until="2027-02-05"` hides itself after that day. The Grade 9 math test notice on the home page uses this.
+- **Winter offer:** `offer.endsOn`. It covers at most the first 8 lessons (`offer.maxLessons`). The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, change the date in the one-line script right after the banner in each page, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
+- **Dated notices:** a section with `data-until="2027-02-05"` hides itself after that day. The Grade 9 math test notice on the home page uses this. `data-from="2027-02-11"` does the opposite: the part appears on that day. The last card on the home page uses both.
 - **What we teach:** the `TOPICS` list in `site.js`.
 - **Next small group:** change the dates and price in `group.html`, `label` and `signupEnds` at the top of `assets/group.js`, and `data-until` on the group strip in `lessons.html`. After `signupEnds`, the form asks about the next group by itself.
 - **The group's $80** is written `&#36;80` in `group.html` so that a change to the one-on-one rate never changes it.
