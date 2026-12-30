@@ -1,0 +1,41 @@
+/* Small group class page (group.html) */
+.group-top { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.group-hero h1 { font-size: clamp(40px, 5.4vw, 68px); }
+.class-card { margin: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: #fff; border-radius: 28px; padding: 12px 28px; box-shadow: var(--shadow-lg); }
+.class-card div { padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+.class-card .big { grid-column: 1 / -1; border-top: 0; }
+.class-card dt { font-size: 15px; color: #c9d0df; margin-bottom: 2px; }
+.class-card dd { margin: 0; font-weight: 600; font-size: 18px; line-height: 1.3; }
+.class-card .big dd { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; line-height: 1.15; }
+.class-card .big .small-dd { font-family: var(--sans); font-size: 15px; font-weight: 400; color: #c9d0df; margin-top: 8px; }
+
+/* four weeks, each one step up, like the logo */
+.climb { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+.climb li { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--sun); padding: 22px 20px calc(22px + var(--up, 0px)); }
+.climb li:nth-child(1) { border-radius: 18px 0 0 18px; }
+.climb li:nth-child(2) { --up: 34px; }
+.climb li:nth-child(3) { --up: 68px; }
+.climb li:nth-child(4) { --up: 102px; border-radius: 0 18px 18px 0; }
+.climb .day-tag { font-weight: 700; color: var(--sun-ink); margin: 0 0 6px; }
+.climb p { font-size: 16px; color: var(--ink-2); margin: 0 0 8px; }
+.climb p:last-child { margin: 0; }
+.weeks-note { margin: 28px 0 0; }
+
+.hour { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hour li { display: grid; grid-template-columns: 74px minmax(0, 300px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line-2); }
+.hour .bar { height: 14px; border-radius: 99px; background: var(--sun); width: calc(var(--w) / 17 * 100%); }
+.fit-note { margin: 22px 0 0; }
+.fit-note a { color: var(--sun-ink); }
+.book-intro h2 { font-size: clamp(32px, 3.6vw, 44px); }
+
+@media (max-width: 900px) {
+  .group-top { grid-template-columns: 1fr; }
+  .climb { grid-template-columns: 1fr; gap: 12px; }
+  .climb li, .climb li:nth-child(n) { --up: 0px; border-radius: 18px; }
+}
+@media (max-width: 640px) {
+  .class-card { padding: 8px 22px; }
+  .hour li { grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; }
+  .hour li > span:last-child { grid-column: 2; }
+}
+.group-hero h1 em { white-space: nowrap; }
