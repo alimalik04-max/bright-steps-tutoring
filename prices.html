@@ -29,7 +29,7 @@
 
 <div class="offer-bar" id="offerBar" hidden>
   <div class="wrap">
-    <span><b>Winter break offer:</b> 15% off your first payment, up to 8 lessons, when you book by January 10.</span>
+    <span><b>Winter break offer:</b> <span data-set="offerPercent">15%</span> off your first payment, up to 8 lessons, when you book by <span data-set="offerEnds">January 10</span>.</span>
     <span class="offer-left" id="offerLeft"></span>
   </div>
 </div>
@@ -58,7 +58,7 @@
 <section class="page-hero">
   <div class="wrap">
     <p class="eyebrow" data-reveal><span class="dot"></span>Prices</p>
-    <h1 data-reveal style="--d:1">$40 an hour, <em>no contracts.</em></h1>
+    <h1 data-reveal style="--d:1"><span data-set="rate">$40</span> an hour, <em>no contracts.</em></h1>
     <p class="lede" data-reveal style="--d:2">The same price for online and at-home lessons. You pay for 4 or 8 weeks at a time by Interac e-Transfer. Try different options below to see your first payment.</p>
   </div>
 </section>
@@ -94,9 +94,9 @@
       <div class="calc-out" aria-live="polite">
         <p class="out-label">Your first payment</p>
         <p class="out-total"><span id="total">$320</span> <s id="was" hidden></s></p>
-        <p class="out-detail" id="detail">4 lessons of 2 hours at $40 an hour.</p>
-        <p class="out-week" id="weekly">That's <b>$80 a week</b>, for 4 weeks.</p>
-        <p class="out-offer" id="offerNote" hidden>Winter break price: 15% off this first payment when you book by January 10.</p>
+        <p class="out-detail" id="detail">4 lessons of 2 hours at <span data-set="rate">$40</span> an hour.</p>
+        <p class="out-week" id="weekly">That's <b><span data-set="rate2">$80</span> a week</b>, for 4 weeks.</p>
+        <p class="out-offer" id="offerNote" hidden>Winter break price: <span data-set="offerPercent">15%</span> off this first payment when you book by <span data-set="offerEnds">January 10</span>.</p>
         <a class="btn light full" id="calcBook" href="book.html?where=home">Book the free assessment first <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
     </div>
@@ -176,7 +176,7 @@
       </ul>
     </div>
   </div>
-  <p class="wrap tiny muted foot-copy">© <span id="yr"></span> BrightSteps Tutoring</p>
+  <p class="wrap tiny muted foot-copy">© <span id="yr"></span> BrightSteps Tutoring · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#brightsteps" rel="nofollow noopener" target="_blank">Admin login</a></p>
 </footer>
 
 <div class="mobile-bar">
@@ -184,6 +184,7 @@
   <a class="btn" href="book.html">Free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
 </div>
 
+<script src="assets/settings.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

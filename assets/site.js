@@ -15,7 +15,7 @@ const CONFIG = {
   // Backup only, if you'd rather use another form service: paste its form address, for example
   // a free Formspree form like "https://formspree.io/f/abcd1234". Ignored while web3formsKey is filled in.
   formEndpoint: "",
-  offer: { percent: 15, endsOn: "2027-01-10", maxLessons: 8 }, // winter break offer: last day to book, and the most lessons it covers
+  offer: { on: true, percent: 15, endsOn: "2027-01-10", maxLessons: 8 }, // winter break offer: last day to book, and the most lessons it covers
   // Free assessment times (24-hour clock, Mississauga time). 0 = Sunday ... 6 = Saturday
   slots: { 0: ["14:00", "15:00"], 1: ["18:30", "19:30"], 2: ["18:30", "19:30"], 3: ["18:30", "19:30"], 4: ["18:30", "19:30"], 6: ["14:00", "15:00"] },
   daysAhead: 14,
@@ -33,13 +33,17 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if ($("#yr")) $("#yr").textContent = today.getFullYear();
 
 /* ---------- winter offer ---------- */
-const offerEnd = new Date(CONFIG.offer.endsOn + "T23:59:59");
-const offerOn = today <= offerEnd;
-if (offerOn && $("#offerBar")) {
-  $("#offerBar").hidden = false;
-  const days = Math.ceil((offerEnd - today) / 864e5);
+let offerOn = false;
+function showOffer() {
+  const end = new Date(CONFIG.offer.endsOn + "T23:59:59");
+  offerOn = CONFIG.offer.on && today <= end;
+  if (!$("#offerBar")) return;
+  $("#offerBar").hidden = !offerOn;
+  const days = Math.ceil((end - today) / 864e5);
   $("#offerLeft").textContent = days <= 1 ? "Last day to book" : `${days} days left to book`;
 }
+showOffer();
+const monthDay = d => new Date(d + "T12:00:00").toLocaleDateString("en-CA", { month: "long", day: "numeric" });
 
 /* ---------- dated notices: hide a section after its data-until day ---------- */
 $$("[data-until]").forEach(el => { if (today > new Date(el.dataset.until + "T23:59:59")) el.hidden = true; });
@@ -142,7 +146,7 @@ function calc() {
   $("#was").textContent = money(full);
   $("#detail").textContent = `${lessons} lessons of ${hrs(len)} at ${money(CONFIG.rate)} an hour.`;
   $("#weekly").innerHTML = `That's <b>${money(perWeek * each)} a week</b>${offerOn ? " at the regular price" : ""}, for ${weeks} weeks.`;
-  $("#offerNote").textContent = `Winter break price: ${CONFIG.offer.percent}% off ${lessons > offerLessons ? `the first ${offerLessons} lessons` : "this first payment"} when you book by January 10.`;
+  $("#offerNote").textContent = `Winter break price: ${CONFIG.offer.percent}% off ${lessons > offerLessons ? `the first ${offerLessons} lessons` : "this first payment"} when you book by ${monthDay(CONFIG.offer.endsOn)}.`;
   $("#offerNote").hidden = !offerOn;
 }
 if ($("#calc")) {
@@ -354,3 +358,18 @@ if ($("#again")) $("#again").addEventListener("click", () => { $("#sent").hidden
   }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
   els.forEach(el => io.observe(el));
 })();
+
+/* ---------- live settings from the owner's hub (assets/settings.js) ---------- */
+SiteSettings.start("brightsteps", v => {
+  if (v.rate) CONFIG.rate = v.rate;
+  for (const [from, to] of [["offerOn", "on"], ["offerPercent", "percent"], ["offerEnds", "endsOn"]]) if (from in v) CONFIG.offer[to] = v[from];
+  for (const k of ["slots", "closed", "taken"]) if (v[k]) CONFIG[k] = v[k];
+  const text = { rate: money(CONFIG.rate), rate2: money(CONFIG.rate * 2), offerPercent: CONFIG.offer.percent + "%", offerEnds: monthDay(CONFIG.offer.endsOn) };
+  $$("[data-set]").forEach(el => { el.textContent = text[el.dataset.set]; });
+  showOffer();
+  if ($("#calc")) calc();
+  if ($("#bookForm")) {
+    const { date, time } = chosen, still = date && openTimes(new Date(date + "T12:00:00")).includes(time);
+    if (!still) { const lost = date && time; buildDays(); chosen = { date: null, time: null }; $("#picked").hidden = !lost; if (lost) $("#picked").textContent = "That time was just taken. Please choose another one."; }
+  }
+});

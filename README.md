@@ -23,6 +23,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `assets/level-check.js` | The level check questions, and how it works |
 | `assets/style.css` | Colours, fonts and layout (colours are at the top) |
 | `assets/site.js` | Prices, assessment times, the offer, and the booking form |
+| `assets/settings.js` | Reads the live settings from the owner's hub |
 | `assets/photos/` | The photos on the pages, and `CREDITS.md` with where each came from |
 | `assets/favicon.svg` | The little stair icon in the browser tab |
 | `CNAME` | The web address GitHub Pages should use |
@@ -30,7 +31,9 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 
 ## Common changes
 
-Everything that changes often is at the top of `assets/site.js`, in `CONFIG`:
+**Use the hub for the hourly price, the offer, assessment times, days off and booked times.** The "Admin login" link at the bottom of every page opens it, and it's private to the owner's Claude account. The hub saves to a public Google Sheet, and `assets/settings.js` reads it when a page opens. Never put names or private details in that sheet. If the sheet can't be read, the page uses `CONFIG` in `assets/site.js`, so keep that close to the hub's. Add `?check=settings` to a page's address to see at the bottom whether it's connected. Page titles and Google descriptions still mention $40: change those in the `.html` files after a price change. In a page's text, wrap a price that should follow the hub in `<span data-set="rate">$40</span>` (one hour) or `<span data-set="rate2">$80</span>` (two hours).
+
+These are the same settings at the top of `assets/site.js`, in `CONFIG`:
 
 - **Price:** `rate: 40`. Also update the "$40" and "$80" text in the pages (search all the `.html` files for `$40`).
 - **Assessment times:** `slots`. Days are numbers, 0 is Sunday and 6 is Saturday. Times use the 24-hour clock, so 6:30 PM is `"18:30"`.
