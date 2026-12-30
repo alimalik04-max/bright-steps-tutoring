@@ -16,6 +16,8 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `kindergarten.html`, `grade-1.html` to `grade-10.html` | One page for each grade: curriculum, books, practice questions and free websites |
 | `games.html` | Learning games for kids: pick a grade, then a game |
 | `level-check.html` | The quick level check for parents, ending with the booking button |
+| `group.html` | The small group class: dates, price, and its own sign-up form |
+| `assets/group.js`, `assets/group.css` | How the group page's form works and looks |
 | `assets/games-words.js` | Every word, story and sentence in the games |
 | `assets/games.js`, `assets/games.css` | How the games work and look |
 | `assets/level-check.js` | The level check questions, and how it works |
@@ -37,6 +39,8 @@ Everything that changes often is at the top of `assets/site.js`, in `CONFIG`:
 - **Winter offer:** `offer.endsOn`. It covers at most the first 8 lessons (`offer.maxLessons`). The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
 - **Dated notices:** a section with `data-until="2027-02-05"` hides itself after that day. The Grade 9 math test notice on the home page uses this.
 - **What we teach:** the `TOPICS` list in `site.js`.
+- **Next small group:** change the dates and price in `group.html`, `label` and `signupEnds` at the top of `assets/group.js`, and `data-until` on the group strip in `lessons.html`. After `signupEnds`, the form asks about the next group by itself.
+- **The group's $80** is written `&#36;80` in `group.html` so that a change to the one-on-one rate never changes it.
 
 The menu, footer and offer banner are repeated at the top and bottom of each page. If you change one, change it in every `.html` page.
 
