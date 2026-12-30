@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free printable math and spelling worksheets with answers, Grades K to 10 | BrightSteps</title>
+<meta name="description" content="Make a new worksheet every time, with an answer page: times tables, fractions, algebra, reading and grammar, or your own spelling list. Free to print.">
+<meta name="theme-color" content="#fbf7f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free printable math and spelling worksheets with answers, Grades K to 10 | BrightSteps">
+<meta property="og:url" content="https://tutoring.alimalikbusiness.ca/practice.html">
+<meta property="og:image" content="https://tutoring.alimalikbusiness.ca/assets/share-practice.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="BrightSteps Tutoring">
+<meta property="og:description" content="Make a new worksheet every time, with an answer page: times tables, fractions, algebra, reading and grammar, or your own spelling list. Free to print.">
+<link rel="canonical" href="https://tutoring.alimalikbusiness.ca/practice.html">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400..600,100&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=f1da96ec">
+<link rel="stylesheet" href="assets/games.css?v=1cf59e09">
+<link rel="stylesheet" href="assets/extras.css?v=f697b339">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="practice.html" class="sheets">
+<div class="glow-bg" aria-hidden="true"><i></i><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="offer-bar" id="offerBar" role="region" aria-label="Current offer" hidden>
+  <div class="wrap">
+    <span><b>Winter break offer:</b> <span data-set="offerPercent">15%</span> off your first one-on-one payment, up to 8 lessons, when you book by <span data-set="offerEnds">January 10</span>.</span>
+    <span class="offer-left" id="offerLeft"></span>
+  </div>
+</div>
+<script>if (new Date() < new Date("2027-01-11T00:00")) offerBar.hidden = false</script><!-- shows the bar straight away, so the page does not jump. site.js has the last word -->
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="BrightSteps Tutoring, home">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 30h10v-8h10v-8h10V4h6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="35" cy="4" r="3.2" fill="#e8772e"/></svg>
+      <span>BrightSteps<small>Tutoring</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lessons</a>
+      <a href="prices.html">Prices</a>
+      <a href="resources.html">Resources</a>
+      <a href="games.html" aria-current="true">Games</a>
+      <a href="faq.html">Questions</a>
+      <a class="nav-book" href="book.html">Book a free assessment</a>
+    </nav>
+    <a class="btn sm top-book" href="book.html">Book a free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero tool-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>Free printable worksheets</p>
+    <h1>A new practice sheet, <em>every time.</em></h1>
+    <p class="lede">Pick a grade and a topic. You get a fresh sheet with an answer page, ready to print or do on the screen.</p>
+    <form id="psForm" class="no-print">
+      <div class="ps-modes" role="group" aria-label="Kind of sheet">
+        <button type="button" data-mode="math" aria-pressed="true">Math</button>
+        <button type="button" data-mode="english" aria-pressed="false">Reading and writing</button>
+        <button type="button" data-mode="list" aria-pressed="false">My spelling list</button>
+      </div>
+      <div class="ps-step" id="psGradeRow">
+        <p class="ps-label">Grade</p>
+        <div class="levels grades" id="psGrades" role="group" aria-label="Choose a grade"></div>
+      </div>
+      <div class="ps-step" id="psPick" hidden>
+        <p class="ps-how" id="psHow"></p>
+        <div class="ps-chips" id="psTopics" role="group" aria-label="Choose topics"></div>
+      </div>
+      <div class="ps-step ps-listbox" id="psList" hidden>
+        <label class="ps-label" for="psWords">Type this week's spelling words from school</label>
+        <textarea id="psWords" rows="4" autocapitalize="off" autocomplete="off" spellcheck="true" placeholder="friend, because, thought"></textarea>
+        <p class="small muted"><span id="psCount" role="status">Up to 16 words, with a comma or a new line between them.</span> <button type="button" class="link" id="psSample">Show me an example</button></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section tight" id="sheet">
+  <div class="wrap">
+    <div class="ps-bar no-print" id="psBar" hidden>
+      <button type="button" class="btn" id="psPrint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17H4.500A1.500 1.500 0 0 1 3 15.500v-5A1.500 1.500 0 0 1 4.500 9h15a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500H17M7 14h10v6.500H7z"/></svg>Print</button>
+      <button type="button" class="btn ghost" id="psNew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 4.500V11h-6.500"/></svg>New sheet</button>
+      <button type="button" class="btn ghost" id="psAnswers">Show the answers</button>
+      <button type="button" class="btn ghost" id="psSend">Send this sheet</button>
+    </div>
+    <div id="psOut" hidden></div>
+    <noscript><p>The sheet maker needs JavaScript turned on.</p></noscript>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="wrap">
+    <h2>Getting more <em>out of a sheet.</em></h2>
+    <ol class="steps ps-tips">
+      <li><span class="num">1</span><h3>Keep it short</h3><p>Ten good minutes, then stop. Half a sheet today and half tomorrow is fine.</p></li>
+      <li><span class="num">2</span><h3>Look at the mistakes</h3><p>Two wrong answers of the same kind tell you more than twenty right ones.</p></li>
+      <li><span class="num">3</span><h3>Come back to it</h3><p>Press New sheet next week for the same topic with different questions.</p></li>
+      <li><span class="num">4</span><h3>Teachers and clubs</h3><p>Print as many as you need. The link to a sheet always opens that same sheet.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="wrap">
+    <div class="strip">
+      <p><b>Same topic, still stuck?</b> A free 30-minute online assessment finds the step that's missing.</p>
+      <a class="btn ghost" href="level-check.html">Quick level check</a>
+      <a class="btn" href="book.html">Free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="brand-foot">BrightSteps Tutoring</p>
+      <p class="muted">One-on-one tutoring for Kindergarten to Grade 12, and adults.<br>At home in Mississauga, Ontario, and online.</p>
+    </div>
+    <div>
+      <p class="foot-h">Explore</p>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="lessons.html">Lessons</a></li>
+        <li><a href="lessons.html#subjects">What we teach</a></li>
+        <li><a href="ontario-ready.html">Moving to Ontario</a></li>
+        <li><a href="high-school.html">High school and adults</a></li>
+        <li><a href="group.html">Small group English</a></li>
+        <li><a href="prices.html">Prices</a></li>
+        <li><a href="resources.html">Free resources by grade</a></li>
+        <li><a href="daily.html">The Daily Climb</a></li>
+        <li><a href="practice.html">Printable practice sheets</a></li>
+        <li><a href="report-card.html">Report card helper</a></li>
+        <li><a href="games.html">Learning games</a></li>
+        <li><a href="level-check.html">Quick level check</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14377274621">437-727-4621</a></li>
+        <li><a href="mailto:contact@alimalikbusiness.ca" id="footMail">contact@alimalikbusiness.ca</a></li>
+        <li><a href="https://www.instagram.com/brightsteps_tutoring_gta/" target="_blank" rel="noopener">BrightSteps Tutoring on Instagram</a></li>
+        <li><a href="https://www.facebook.com/share/19Ak4HXiS6/" target="_blank" rel="noopener">BrightSteps Tutoring on Facebook</a></li>
+        <li><a href="book.html">Book a free assessment</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap small foot-guides"><b>Guides:</b> <a href="grade-9-eqao-math.html">Grade 9 EQAO math</a> · <a href="eqao-grade-3-and-6.html">Grade 3 and 6 EQAO</a> · <a href="in-home-tutoring-mississauga.html">In-home tutoring in Mississauga</a> · <a href="tutoring-cost-mississauga.html">What a tutor costs in Mississauga</a></p>
+  <p class="wrap tiny muted foot-copy">© <span id="yr"></span> BrightSteps Tutoring · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#brightsteps" rel="nofollow noopener" target="_blank">Admin login</a></p>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="Quick contact">
+  <a class="btn ghost" href="sms:+14377274621">Text us</a>
+  <a class="btn" href="book.html">Free assessment <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+</div>
+
+<script src="assets/settings.js?v=015d41a8" defer></script>
+<script src="assets/share.js?v=e70feffb" defer></script>
+<script src="assets/site.js?v=6b586a32" defer></script>
+<script src="assets/games-words.js?v=23a0c3c5" defer></script>
+<script src="assets/climb-words.js?v=17de85c1" defer></script>
+<script src="assets/practice-data.js?v=7fbfa006" defer></script>
+<script src="assets/practice.js?v=12c58c81" defer></script>
+</body>
+</html>

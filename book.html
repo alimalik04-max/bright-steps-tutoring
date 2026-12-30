@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400..600,100&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=e77d7d15">
+<link rel="stylesheet" href="assets/style.css?v=f1da96ec">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="book.html">
@@ -59,21 +59,21 @@
 <section class="page-hero">
   <div class="wrap">
     <p class="eyebrow" data-reveal><span class="dot"></span>Free assessment</p>
-    <h1 data-reveal style="--d:1">Let's find out where your child <em>is today.</em></h1>
+    <h1 id="bookTitle" data-reveal style="--d:1">Let's find out where your child <em>is today.</em></h1>
   </div>
 </section>
 
 <section class="section tight" id="book">
   <div class="wrap book">
     <div class="book-intro" data-reveal>
-      <p class="lede">Pick a time that suits you. Assessments are about 30 minutes, online, with you and your child. We'll confirm by text or email, usually the same day.</p>
+      <p class="lede" id="bookLede">Pick a time that suits you. Assessments are about 30 minutes, online, with you and your child. We'll confirm by text or email, usually the same day.</p>
       <ul class="ticks small">
         <li>Free, with no obligation to sign up</li>
         <li>Times shown in Mississauga time. If your clock is different, we show your time too</li>
         <li>Rather talk first? Call or text <a class="tel" href="tel:+14377274621">437-727-4621</a></li>
       </ul>
       <p class="foot-h after">What happens</p>
-      <ol class="mini-steps after">
+      <ol class="mini-steps after" id="bookSteps">
         <li>Your child does a few short reading and math activities at their grade level.</li>
         <li>We ask what you've noticed and what the teacher has said.</li>
         <li>We tell you what's going well, what to work on first, and how often to meet.</li>
@@ -88,12 +88,12 @@
         <div class="times" id="times" aria-live="polite"></div>
         <p class="picked" id="picked" hidden></p>
 
-        <div class="step-title"><span>2</span> About your child</div>
+        <div class="step-title"><span>2</span> About the student</div>
         <div class="row2">
           <label>Grade
             <select name="grade" required>
               <option value="">Choose</option>
-              <option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
+              <option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>Adult learner</option>
             </select>
           </label>
           <label>Lessons would be
@@ -108,6 +108,7 @@
           <legend>Help with <span class="opt">(pick any)</span></legend>
           <div class="chip-row">
           <label><input type="checkbox" name="subject" value="Math"> Math</label>
+          <label><input type="checkbox" name="subject" value="Science"> Science</label>
           <label><input type="checkbox" name="subject" value="Reading"> Reading</label>
           <label><input type="checkbox" name="subject" value="Writing"> Writing</label>
           <label><input type="checkbox" name="subject" value="Spelling"> Spelling</label>
@@ -131,6 +132,7 @@
         <p class="form-error" id="formError" role="alert"></p>
         <button class="btn lg full" type="submit">Request this time <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></button>
         <p class="tiny muted">We only use your details to arrange lessons. We never share them.</p>
+        <p class="tiny muted">We'll also see which page of this website brought you here, so we know what helps families find us.</p>
       </form>
 
       <div class="sent" id="sent" hidden tabindex="-1">
@@ -157,7 +159,7 @@
   <div class="wrap foot-in">
     <div class="foot-brand">
       <p class="brand-foot">BrightSteps Tutoring</p>
-      <p class="muted">One-on-one tutoring for Kindergarten to Grade 10.<br>At home in Mississauga, Ontario, and online.</p>
+      <p class="muted">One-on-one tutoring for Kindergarten to Grade 12, and adults.<br>At home in Mississauga, Ontario, and online.</p>
     </div>
     <div>
       <p class="foot-h">Explore</p>
@@ -165,9 +167,14 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="lessons.html">Lessons</a></li>
         <li><a href="lessons.html#subjects">What we teach</a></li>
+        <li><a href="ontario-ready.html">Moving to Ontario</a></li>
+        <li><a href="high-school.html">High school and adults</a></li>
         <li><a href="group.html">Small group English</a></li>
         <li><a href="prices.html">Prices</a></li>
         <li><a href="resources.html">Free resources by grade</a></li>
+        <li><a href="daily.html">The Daily Climb</a></li>
+        <li><a href="practice.html">Printable practice sheets</a></li>
+        <li><a href="report-card.html">Report card helper</a></li>
         <li><a href="games.html">Learning games</a></li>
         <li><a href="level-check.html">Quick level check</a></li>
         <li><a href="faq.html">Questions</a></li>
@@ -184,6 +191,7 @@
       </ul>
     </div>
   </div>
+  <p class="wrap small foot-guides"><b>Guides:</b> <a href="grade-9-eqao-math.html">Grade 9 EQAO math</a> · <a href="eqao-grade-3-and-6.html">Grade 3 and 6 EQAO</a> · <a href="in-home-tutoring-mississauga.html">In-home tutoring in Mississauga</a> · <a href="tutoring-cost-mississauga.html">What a tutor costs in Mississauga</a></p>
   <p class="wrap tiny muted foot-copy">© <span id="yr"></span> BrightSteps Tutoring · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#brightsteps" rel="nofollow noopener" target="_blank">Admin login</a></p>
 </footer>
 
@@ -193,6 +201,7 @@
 </div>
 
 <script src="assets/settings.js?v=015d41a8" defer></script>
-<script src="assets/site.js?v=7f632959" defer></script>
+<script src="assets/share.js?v=e70feffb" defer></script>
+<script src="assets/site.js?v=6b586a32" defer></script>
 </body>
 </html>

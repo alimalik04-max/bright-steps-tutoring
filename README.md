@@ -1,6 +1,6 @@
 # BrightSteps Tutoring website
 
-Website for BrightSteps Tutoring (Kindergarten to Grade 10, Mississauga and online).
+Website for BrightSteps Tutoring (Kindergarten to Grade 12 and adults, Mississauga and online). The free games, level check and grade pages stop at Grade 10.
 Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to see it.
 
 ## Files
@@ -9,6 +9,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | --- | --- |
 | `index.html` | Home page |
 | `lessons.html` | How it works, at home or online, and what we teach by grade |
+| `high-school.html` | High school courses, Grades 9 to 12, and lessons for adults |
 | `prices.html` | The four choices side by side, the price calculator, what's included, paying and cancelling |
 | `assets/prices.css` | How the choices on the Prices page look |
 | `book.html` | The free assessment booking form |
@@ -30,6 +31,15 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `CNAME` | The web address GitHub Pages should use |
 | `404.html` | Page shown for a broken link |
 
+## Guide pages
+
+- `grade-9-eqao-math.html`: Grade 9 EQAO math
+- `eqao-grade-3-and-6.html`: Grade 3 and 6 EQAO
+- `in-home-tutoring-mississauga.html`: In-home tutoring in Mississauga
+- `tutoring-cost-mississauga.html`: What a tutor costs in Mississauga
+
+Their look and tools are in `assets/guides.css` and `assets/guides.js`. Test dates and rules were checked on December 30, 2026: check them again each September on eqao.com and ontario.ca. Other tutors' prices are typed in and dated, so read them again every few months and change the date. Write another tutor's price as `&#36;45`, never `$45 an hour`, so `tools/rate.mjs` leaves it alone.
+
 ## Common changes
 
 **After changing any file in `assets/`, run `node tools/stamp.mjs`.** It updates the short code after each script and style address in the pages (`site.js?v=1a2b3c4d`), so a returning visitor never sees a new page with an old script.
@@ -39,6 +49,9 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 These are the same settings at the top of `assets/site.js`, in `CONFIG`:
 
 - **Price:** `rate`. Change it with `node tools/rate.mjs` and the new price, which also updates the text in the pages.
+- **Grade 11 and 12 price:** `seniorRate: 45`. Also update the "&#36;45" and "&#36;90" text (search all the `.html` files).
+- **Adult price (CAEC or college test):** `adultRate: 40`. Also update the "&#36;40" text. Grades 9 and 10 follow the hourly price in the hub.
+- **High school courses:** names and codes follow the list at dcp.edu.gov.on.ca, checked December 30, 2026. A course button opens `book.html?grade=11&course=MCR3U`, and `book.html?grade=adult` opens the form for an adult.
 - **Assessment times:** `slots`. Days are numbers, 0 is Sunday and 6 is Saturday. Times use the 24-hour clock, so 6:30 PM is `"18:30"`.
 - **Days off:** add dates to `closed`, like `"2027-03-14"`.
 - **Booked or held times:** add the date and time to `taken`, like `"2027-03-14 18:30"`. The form can't see your calendar, so add each booking here. Take it out if the time opens up again.
@@ -68,6 +81,14 @@ All 11 grade pages have the same four parts: What they learn, Books, Practice an
 - **Privacy:** the games ask for no names and send nothing. Stars are saved only in the browser on that device. Keep student names out of the words and stories.
 - **The voice:** spelling uses the English voice built into the phone or computer. If there isn't one, the game shows the word for a moment instead.
 - **Wording:** the level check is practice, so don't describe its result as a formal assessment or an official grade level.
+
+## The Daily Climb, practice sheets and report card helper
+
+- **The Daily Climb (`daily.html`)** changes by itself every day. Math and puzzles are made in `assets/practice-data.js`; the word lists are in `assets/climb-words.js`. Results stay in the visitor's browser.
+- **Practice sheets (`practice.html`)** use the same question maker, plus `games-words.js` for reading and spelling. `practice.html?g=4&t=times10` opens Grade 4 times tables. `GRADES` in `practice-data.js` lists the topics for each grade.
+- **Report card helper (`report-card.html`)** follows Ontario's four levels. Check them, and the dates on the page, each August.
+- **How families found us:** each booking request ends with a "Website note" that names the site or shared link the family came from and the pages they opened. It's made in `assets/share.js` and is only sent with a request.
+- **The printed code** on a sheet is `assets/sheet-qr.svg` and opens `practice.html?via=sheet`.
 
 ## Being found on Google
 

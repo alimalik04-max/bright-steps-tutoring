@@ -5,6 +5,8 @@ const CONFIG = {
   phoneShown: "437-727-4621",
   email: "contact@alimalikbusiness.ca", // where booking requests go
   rate: 35,                       // dollars per hour
+  seniorRate: 45,                 // dollars per hour for Grade 11 and 12 courses
+  adultRate: 40,                  // dollars per hour for adults preparing for the CAEC or a college test
   // Free Web3Forms access key: paste it here and every request is emailed to you right away.
   // Get one at web3forms.com (enter contact@alimalikbusiness.ca, the key arrives by email). See README.
   web3formsKey: "4d71fbd9-d1a9-4d4b-a47b-3a1635586845",
@@ -134,6 +136,16 @@ const TOPICS = {
     ["English", ["Novels, short stories and poetry", "Essays with a clear thesis", "Practice for the Grade 10 literacy test", "Reading for tests and exams"]],
     ["Writing", ["Planning and structuring essays", "Quoting and explaining evidence", "Editing for grammar and flow", "Lab reports and assignments"]],
     ["Math", ["Linear relations and graphing", "Algebra and equations", "Quadratics (Grade 10)", "Trigonometry basics (Grade 10)"]]
+  ],
+  g1112: [
+    ["Math", ["Functions (Grade 11)", "Advanced Functions", "Calculus and Vectors", "Data Management"]],
+    ["Science", ["Biology, Grades 11 and 12", "Chemistry, Grades 11 and 12", "Physics, Grades 11 and 12", "Lab questions and calculations"]],
+    ["Tests and exams", ["Finding the topics worth the most", "Practice questions under time", "Filling gaps from Grade 10", "Showing full solutions"]]
+  ],
+  adult: [
+    ["High school credits", ["Keeping up with a course", "Getting ready for tests", "Skills from earlier grades"]],
+    ["Equivalency test (CAEC)", ["Math with and without a calculator", "Reading science questions", "Fractions, percents and algebra", "Geometry and data"]],
+    ["College entry tests", ["Mental math and arithmetic", "Algebra", "Practice under time"]]
   ]
 };
 function showBand(band) {
@@ -169,14 +181,16 @@ function fillLengths() {
   $("#len").classList.toggle("single", opts.length === 1);
   $("#len").innerHTML = opts.map(h => `<label><input type="radio" name="len" value="${h}"${h === pick ? " checked" : ""}> ${hrs(h)}</label>`).join("");
   $$('input[name="len"]').forEach(r => r.addEventListener("change", calc));
-  $("#calcBook").href = `book.html?where=${where}`;
+  $("#calcBook").href = `book.html?where=${where}${$('input[name="level"]:checked').value === "adult" ? "&grade=adult" : ""}`;
 }
 let lastTotal = "";
 function calc() {
   const len = lenNow();
   const weeks = parseInt($('input[name="weeks"]:checked').value, 10);
   const lessons = weeks * perWeek;
-  const each = len * CONFIG.rate;
+  const level = $('input[name="level"]:checked').value;
+  const rate = level === "senior" ? CONFIG.seniorRate : level === "adult" ? CONFIG.adultRate : CONFIG.rate;
+  const each = len * rate;
   const full = lessons * each;
   const offerLessons = Math.min(lessons, CONFIG.offer.maxLessons); // the offer stops after this many lessons
   const pay = offerOn ? full - offerLessons * each * CONFIG.offer.percent / 100 : full;
@@ -192,13 +206,19 @@ function calc() {
   lastTotal = total.textContent;
   $("#was").hidden = !offerOn;
   $("#was").textContent = money(full);
-  $("#detail").textContent = `${lessons} lessons of ${hrs(len)} at ${money(CONFIG.rate)} an hour.`;
+  $("#detail").textContent = `${lessons} lessons of ${hrs(len)} at ${money(rate)} an hour.`;
   $("#weekly").innerHTML = `That's <b>${money(perWeek * each)} a week</b>${offerOn ? " at the regular price" : ""}, for ${weeks} weeks.`;
   $("#offerNote").textContent = `Winter break price: ${CONFIG.offer.percent}% off ${lessons > offerLessons ? `the first ${offerLessons} lessons` : "this first payment"} when you book by ${monthDay(CONFIG.offer.endsOn)}.`;
   $("#offerNote").hidden = !offerOn;
 }
 if ($("#calc")) {
   $$('input[name="where"]').forEach(r => r.addEventListener("change", () => { fillLengths(); calc(); }));
+  $$('input[name="level"]').forEach(r => r.addEventListener("change", () => { // adults learn online only
+    const adult = r.value === "adult", home = $('input[name="where"][value="home"]');
+    home.disabled = adult; home.parentElement.classList.toggle("off", adult); $("#levelNote").hidden = !adult;
+    if (adult) $('input[name="where"][value="online"]').checked = true;
+    fillLengths(); calc();
+  }));
   $$('input[name="weeks"]').forEach(r => r.addEventListener("change", calc));
   $("#perMinus").addEventListener("click", () => { perWeek = Math.max(1, perWeek - 1); calc(); });
   $("#perPlus").addEventListener("click", () => { perWeek = Math.min(3, perWeek + 1); calc(); });
@@ -268,8 +288,27 @@ if ($("#bookForm")) {
   if (map[w]) $("#bookForm").elements.where.value = map[w];
   // book.html?grade=4 (from a grade's resources page) fills in the grade
   const g = new URLSearchParams(location.search).get("grade");
-  const gradeName = g === "K" ? "Kindergarten" : "Grade " + g;
+  const gradeName = g === "K" ? "Kindergarten" : g === "adult" ? "Adult learner" : "Grade " + g;
   if (g && [...$("#bookForm").elements.grade.options].some(o => o.text === gradeName)) $("#bookForm").elements.grade.value = gradeName;
+  // book.html?course=MCR3U (from the high school page) adds the course to the notes
+  const course = new URLSearchParams(location.search).get("course");
+  if (/^[A-Z]{3}\d[A-Z]$/.test(course || "")) {
+    $("#bookForm").elements.notes.value = "Course: " + course;
+    const box = $(`input[name="subject"][value="${course[0] === "M" ? "Math" : "Science"}"]`); if (box) box.checked = true;
+  }
+  const usual = ["#bookTitle", "#bookLede", "#bookSteps"].map(q => [q, $(q).innerHTML]);
+  const forAdult = () => { // an adult books for themselves, so the page talks to them
+    const adult = $("#bookForm").elements.grade.value === "Adult learner";
+    if ($(".to-check")) $(".to-check").hidden = adult;
+    usual.forEach(([q, html]) => { $(q).innerHTML = html; });
+    if (!adult) return;
+    $("#bookTitle").innerHTML = "Let's find out <em>where to start.</em>";
+    $("#bookLede").textContent = "Pick a time that suits you. The assessment is about 30 minutes, online, with just you and the tutor. We'll confirm by text or email, usually the same day.";
+    $("#bookSteps").innerHTML = ["You tell us what you're studying for and when.", "You try some short questions, from easier to harder.", "We tell you what's going well, what to work on first, and how often to meet."].map(t => `<li>${t}</li>`).join("");
+    $("#bookForm").elements.where.value = "Online";
+  };
+  forAdult();
+  $("#bookForm").elements.grade.addEventListener("change", forAdult);
   // clear a field's message as soon as it's fixed
   $$("#bookForm input, #bookForm select, #bookForm textarea").forEach(el =>
     el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => clearError(el.name)));
@@ -319,7 +358,7 @@ function message(r) {
     ``,
     `Time: ${r.when}${r.whenThere ? " (Mississauga time)" : ""}`,
     r.whenThere ? `Their time: ${r.whenThere}` : "",
-    `Child's grade: ${r.grade}`,
+    `Grade: ${r.grade}`,
     `Help with: ${r.subjects || "not sure yet"}`,
     `Lessons: ${r.where}${r.area ? " (" + r.area + ")" : ""}`,
     `Name: ${r.name}`,
@@ -340,7 +379,7 @@ async function sendOnline(subject, fromName, f) {
   const targets = keys.length ? keys.map(k => ["https://api.web3forms.com/submit", k]) : CONFIG.formEndpoint ? [[CONFIG.formEndpoint, ""]] : [];
   if (!targets.length) return false;
   const post = async ([url, key]) => {
-    const data = { subject, _subject: subject, from_name: fromName, name: f.name, phone: f.phone || "not given", message: f.body };
+    const data = { subject, _subject: subject, from_name: fromName, name: f.name, phone: f.phone || "not given", message: `${f.body}\n\n${CameFrom.line()}` };
     if (key) data.access_key = key;
     if (f.email) { data.email = f.email; data.replyto = f.email; }
     const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); // a stuck connection ends with the email and text buttons
@@ -369,7 +408,7 @@ $("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
     return;
   }
   const r = readForm();
-  const err = !r.grade ? ["grade", "Please choose your child's grade."] :
+  const err = !r.grade ? ["grade", "Please choose a grade."] :
     !r.name ? ["name", "Please add your name."] :
     !r.phone && !r.email ? ["contact", "Please add a phone number or email so we can confirm."] :
     r.phone && !PHONE_OK.test(r.phone) ? ["phone", "Please check your phone number. It looks incomplete."] :
@@ -384,7 +423,7 @@ $("#bookForm") && $("#bookForm").addEventListener("submit", async e => {
   busy(e.target, false);
   if (sent) {
     showDone("Request sent", `Thanks, ${r.name.split(" ")[0]}. We've got your request for ${r.when}. We'll confirm by ${r.phone ? "text" : "email"}, usually the same day.`,
-      [`<a class="btn ghost full" href="games.html${r.grade ? "?grade=" + (r.grade === "Kindergarten" ? "K" : r.grade.replace(/\D/g, "")) : ""}">Play the learning games</a>`]);
+      /Adult|1[12]$/.test(r.grade) ? [`<a class="btn ghost full" href="high-school.html">Back to the courses</a>`] : [`<a class="btn ghost full" href="games.html${r.grade ? "?grade=" + (r.grade === "Kindergarten" ? "K" : r.grade.replace(/\D/g, "")) : ""}">Play the learning games</a>`]);
     return;
   }
   showDone("Almost done", `Your request for ${r.when} is ready. Send it by email or text and we'll confirm the time.`, [

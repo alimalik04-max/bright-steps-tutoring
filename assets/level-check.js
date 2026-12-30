@@ -26,6 +26,14 @@ const CHECKS = {
     ["Factoring", "Factor x² + 5x + 6.", ["(x + 2)(x + 3)", "(x + 1)(x + 6)", "(x + 5)(x + 1)"]], ["Quadratics", "What are the solutions of x² − 9 = 0?", ["3 and −3", "9 and −9", "Only 3"]], ["Trigonometry", "In a right triangle, sin θ is", ["opposite ÷ hypotenuse", "adjacent ÷ hypotenuse", "opposite ÷ adjacent"]], ["Linear systems", "Where do y = x + 1 and y = 3x − 5 meet?", ["(3, 4)", "(2, 3)", "(4, 5)"]], ["Midpoint", "What is the midpoint of (2, 3) and (8, 7)?", ["(5, 5)", "(6, 4)", "(10, 10)"]]]
 };
 
+/* Which practice sheet fits a missed question. A list means [grade, topic] pairs. Topics are in practice-data.js. */
+const SHEET = { "Counting": "after", "Comparing numbers": "bigger10", "Adding": "addpic", "Taking away": [["K", "subpic"], ["1", "sub20"]], "Adding to 20": "add20", "Tens and ones": "tens", "Skip counting": "skip", "Fair sharing": "word20",
+  "Adding two-digit numbers": "add100", "Subtracting two-digit numbers": "sub100", "Place value": "place", "Money": "coins", "Equal groups": "groups", "Times tables": [["3", "times5"], ["4", "times10"]], "Division": "div5", "Adding three-digit numbers": "add1000",
+  "Fractions": [["3", "shade"], ["5", "addfrac"], ["6", "unlike"], ["7", "fmult"]], "Perimeter": "perim", "Multiplying bigger numbers": "mult1", "Comparing fractions": "compfrac", "Decimals": [["4", "dec1"], ["5", "dec2"]], "Percents": [["5", "percent"], ["6", "sale"]], "Long division": "remain", "Area": "area",
+  "Integers": "intadd", "Order of operations": "order", "Area of a triangle": "tri", "Algebra": [["7", "twostep"], ["8", "bothsides"], ["9", "expand"]], "Circles": "circle", "Ratios": "rate", "Pythagorean theorem": "pyth", "Exponents": [["8", "expo"], ["9", "explaws"]], "Percent change": "pchange",
+  "Slope": "slope", "Linear relations": "plans", "Volume": "volume", "Factoring": "factor", "Quadratics": "quad", "Trigonometry": "trig", "Linear systems": "system", "Midpoint": "midpoint" };
+const sheetFor = (about, g) => { const s = SHEET[about]; return Array.isArray(s) ? (s.find(x => x[0] === g) || [])[1] : s; };
+
 {
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -86,6 +94,10 @@ function done() {
     d.append(el("h4", "", "Worth practising"));
     d.append(el("ul", "review", missed.map(a => `<li><b>${a.about}</b><span>${a.q}</span><span class="fix">Answer: ${a.right}</span></li>`).join("")));
   }
+  const topics = [...new Set(missed.map(a => sheetFor(a.about, grade)).filter(Boolean))].slice(0, 3), next = el("div", "g-actions");
+  const sheet = el("a", "btn", `${missed.length ? "Print a sheet for these" : name(grade) + " practice sheets"} ${ARROW}`); sheet.href = `practice.html?g=${grade}${topics.length ? "&t=" + topics.join(",") : missed.length ? "&m=english" : ""}`;
+  const send = button("Send this result", "ghost", () => Share.send(send, `BrightSteps level check, ${name(grade)}\nEnglish: ${eng} of 5\nMath: ${math} of 5${missed.length ? "\nWorth practising: " + [...new Set(missed.map(a => a.about.toLowerCase()))].join(", ") : ""}\n\nTry it with your child, free, with no sign-up:\n${Share.link("level-check.html", { grade, via: "check" })}`, "Copied. Paste it into a message to family."));
+  next.append(sheet, send); d.append(next);
   const book = el("div", "check-book", `<h4>Want a closer look?</h4><p>Ten questions can only show so much. In a free 30-minute online assessment, we go through reading, writing and math with your child and tell you what to work on first.</p>`);
   const a = el("a", "btn lg", `Book a free assessment ${ARROW}`); a.href = `book.html?grade=${grade}`;
   book.append(a); d.append(book);

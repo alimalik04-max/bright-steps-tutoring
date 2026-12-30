@@ -15,6 +15,7 @@ for (const page of fs.readdirSync(root).filter(f => f.endsWith(".html"))) {
   const now = was
     .replace(/(data-(?:set|price)="(\w+)"[^>]*>)\$[\d.,]+(?=<| a week<)/g, (all, start, key) => key in words ? start + words[key] : all)
     .replace(/\$\d+( an hour|\/hour| per hour)/g, (all, tail) => money(to) + tail)
+    .replace(/("priceRange": ")\$\d+(?=-)/, (_, a) => a + money(to)) // the first of the two prices Google reads
     .replace(/(id="total">)\$[\d.,]+/, (_, a) => a + words.online4);
   if (now !== was) { fs.writeFileSync(file, now); console.log("updated " + page); }
 }
