@@ -46,6 +46,20 @@ function showOffer() {
 showOffer();
 const monthDay = d => new Date(d + "T12:00:00").toLocaleDateString("en-CA", { month: "long", day: "numeric" });
 
+/* ---------- prices in the text ----------
+   data-set follows the hub's settings. data-price is a 4-week total worked out from the hourly rate:
+   online is one 1-hour lesson a week, at home is one 2-hour visit a week. */
+function showPrices() {
+  const off = lessons => 1 - Math.min(lessons, CONFIG.offer.maxLessons) / lessons * CONFIG.offer.percent / 100;
+  const set = { rate: money(CONFIG.rate), rate2: money(CONFIG.rate * 2), offerPercent: CONFIG.offer.percent + "%", offerEnds: monthDay(CONFIG.offer.endsOn) };
+  const online = CONFIG.rate * 4, home = CONFIG.rate * 2 * 4;
+  const four = { online4: money(online), online4Offer: money(online * off(4)), home4: money(home), home4Offer: money(home * off(4)) };
+  $$("[data-set]").forEach(el => { if (el.dataset.set in set) el.textContent = set[el.dataset.set]; });
+  $$("[data-price]").forEach(el => { if (el.dataset.price in four) el.textContent = four[el.dataset.price]; });
+  $$("[data-offer]").forEach(el => { el.hidden = !offerOn; });
+}
+showPrices();
+
 /* ---------- dated notices: hide a section after its data-until day ---------- */
 $$("[data-until]").forEach(el => { if (today > new Date(el.dataset.until + "T23:59:59")) el.hidden = true; });
 $$("[data-from]").forEach(el => { el.hidden = today < new Date(el.dataset.from + "T00:00:00"); }); // and show one from its data-from day
@@ -400,9 +414,8 @@ SiteSettings.start("brightsteps", v => {
   if (v.rate) CONFIG.rate = v.rate;
   for (const [from, to] of [["offerOn", "on"], ["offerPercent", "percent"], ["offerEnds", "endsOn"]]) if (from in v) CONFIG.offer[to] = v[from];
   for (const k of ["slots", "closed", "taken"]) if (v[k]) CONFIG[k] = v[k];
-  const text = { rate: money(CONFIG.rate), rate2: money(CONFIG.rate * 2), offerPercent: CONFIG.offer.percent + "%", offerEnds: monthDay(CONFIG.offer.endsOn) };
-  $$("[data-set]").forEach(el => { el.textContent = text[el.dataset.set]; });
   showOffer();
+  showPrices();
   if ($("#calc")) calc();
   if ($("#bookForm")) {
     const { date, time } = chosen, left = date ? openTimes(new Date(date + "T12:00:00")) : [];

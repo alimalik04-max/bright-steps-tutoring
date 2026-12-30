@@ -9,7 +9,8 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | --- | --- |
 | `index.html` | Home page |
 | `lessons.html` | How it works, at home or online, and what we teach by grade |
-| `prices.html` | Price calculator, what's included, paying and cancelling |
+| `prices.html` | The four choices side by side, the price calculator, what's included, paying and cancelling |
+| `assets/prices.css` | How the choices on the Prices page look |
 | `book.html` | The free assessment booking form |
 | `faq.html` | Questions parents ask |
 | `resources.html` | Free resources: a card for each grade and tips for reading at home |
@@ -33,7 +34,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 
 **After changing any file in `assets/`, run `node tools/stamp.mjs`.** It updates the short code after each script and style address in the pages (`site.js?v=1a2b3c4d`), so a returning visitor never sees a new page with an old script.
 
-**Use the hub for the hourly price, the offer, assessment times, days off and booked times.** The "Admin login" link at the bottom of every page opens it, and it's private to the owner's Claude account. The hub saves to a public Google Sheet, and `assets/settings.js` reads it when a page opens. Never put names or private details in that sheet. If the sheet can't be read, the page uses `CONFIG` in `assets/site.js`, so keep that close to the hub's. Add `?check=settings` to a page's address to see at the bottom whether it's connected. Page titles and Google descriptions still mention $40: change those in the `.html` files after a price change. In a page's text, wrap a price that should follow the hub in `<span data-set="rate">$40</span>` (one hour) or `<span data-set="rate2">$80</span>` (two hours).
+**Use the hub for the hourly price, the offer, assessment times, days off and booked times.** The "Admin login" link at the bottom of every page opens it, and it's private to the owner's Claude account. The hub saves to a public Google Sheet, and `assets/settings.js` reads it when a page opens. Never put names or private details in that sheet. If the sheet can't be read, the page uses `CONFIG` in `assets/site.js`, so keep that close to the hub's. Add `?check=settings` to a page's address to see at the bottom whether it's connected. Page titles and Google descriptions still mention $40: change those in the `.html` files after a price change. In a page's text, wrap a price that should follow the hub in `<span data-set="rate">$40</span>` (one hour) or `<span data-set="rate2">$80</span>` (two hours). For 4 weeks at one lesson a week, use `<span data-price="online4">$160</span>` or `<span data-price="home4">$320</span>`, and add `Offer` to the name (`online4Offer`) for the price with the winter offer. Lines marked `data-offer` show only while the offer is on.
 
 These are the same settings at the top of `assets/site.js`, in `CONFIG`:
 
@@ -44,7 +45,7 @@ These are the same settings at the top of `assets/site.js`, in `CONFIG`:
 - **Winter offer:** `offer.endsOn`. It covers at most the first 8 lessons (`offer.maxLessons`). The banner and the discount in the price calculator turn off by themselves after that date. To run a new offer, change the percent and the date, change the date in the one-line script right after the banner in each page, and update the banner text near the top of every `.html` page (search for `Winter break offer`).
 - **Dated notices:** a section with `data-until="2027-02-05"` hides itself after that day. The Grade 9 math test notice on the home page uses this. `data-from="2027-02-11"` does the opposite: the part appears on that day. The last card on the home page uses both.
 - **What we teach:** the `TOPICS` list in `site.js`.
-- **Next small group:** change the dates and price in `group.html`, `label` and `signupEnds` at the top of `assets/group.js`, and `data-until` on the group strip in `lessons.html`. After `signupEnds`, the form asks about the next group by itself.
+- **Next small group:** change the dates and price in `group.html`, `label` and `signupEnds` at the top of `assets/group.js`, and `data-until` on the group strip in `lessons.html`. The group is also in `prices.html` (its card, `data-from` on the line that replaces it, and two lines under "How to pay") and in the price list in `index.html`. After `signupEnds`, the form asks about the next group by itself.
 - **The group's $80** is written `&#36;80` in `group.html` so that a change to the one-on-one rate never changes it.
 
 The menu, footer and offer banner are repeated at the top and bottom of each page. If you change one, change it in every `.html` page.

@@ -1,0 +1,37 @@
+/* Prices page: the free assessment, then the choices side by side */
+.price-hero { padding-block: clamp(28px, 4vw, 56px) clamp(22px, 3vw, 34px); }
+.price-hero h1 { max-width: none; font-size: clamp(38px, 5.2vw, 64px); margin-bottom: .3em; }
+/* the second half of the title stays together on a phone */
+.price-hero h1 em { white-space: nowrap; }
+.price-hero .lede { margin-bottom: 0; }
+.free-first { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; padding: 22px 28px; border-radius: var(--radius); background: var(--sage-soft); }
+.free-first .amount { margin: 0; font-size: 46px; }
+.free-first h2 { font-size: 25px; margin: 0 0 4px; letter-spacing: -.01em; }
+.free-first p { margin: 0; color: var(--ink-2); }
+.amount { font-family: var(--serif); font-weight: 500; font-size: 54px; line-height: 1; letter-spacing: -.03em; font-variation-settings: "SOFT" 100; }
+.plans-title { font-size: clamp(27px, 3vw, 36px); margin: 38px 0 20px; }
+.plans { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; } /* one column for each choice that is showing */
+.plan { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 30px 28px 28px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.plan.start { border: 2px solid var(--sun-ink); box-shadow: var(--shadow-lg); }
+.plan-tag { position: absolute; top: -15px; left: 22px; margin: 0; padding: 5px 14px; border-radius: 999px; background: var(--sun-ink); color: #fff; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.plan h3 { margin-bottom: 12px; }
+.plan-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 10px; color: var(--mute); font-size: 18px; }
+.plan-price .amount { color: var(--ink); }
+.plan-how { margin: 0 0 14px; font-weight: 600; }
+.plan-offer { margin: 0 0 16px; padding: 9px 14px; border-radius: 12px; background: var(--sun-soft); color: #7d3710; font-size: 15.5px; line-height: 1.45; }
+.plan-offer.none { background: var(--paper-2); color: var(--ink-2); }
+.plan .ticks { flex: 1 0 auto; align-content: start; font-size: 16px; }
+.plan .btn { margin-top: 22px; }
+.plans-note { margin: 24px 0 0; color: var(--ink-2); }
+.plans-note a { color: var(--sun-ink); text-underline-offset: 3px; }
+.calc-title { font-size: clamp(29px, 3.6vw, 44px); }
+@media (max-width: 1000px) {
+  .plans { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; gap: 26px; max-width: 620px; }
+}
+@media (max-width: 760px) {
+  .free-first { display: flex; flex-wrap: wrap; gap: 16px 18px; padding: 20px 22px; }
+  .free-first .words { flex: 1 1 0; min-width: 0; }
+  .free-first .btn { flex: 1 1 100%; min-width: 0; }
+  .plans-title { margin: 32px 0 26px; }
+  .plan { padding: 26px 22px 22px; }
+}
