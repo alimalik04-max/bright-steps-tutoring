@@ -4,7 +4,7 @@ const CONFIG = {
   phone: "+14377274621",          // used for "Text us" and call links
   phoneShown: "437-727-4621",
   email: "contact@alimalikbusiness.ca", // where booking requests go
-  rate: 40,                       // dollars per hour
+  rate: 35,                       // dollars per hour
   // Free Web3Forms access key: paste it here and every request is emailed to you right away.
   // Get one at web3forms.com (enter contact@alimalikbusiness.ca, the key arrives by email). See README.
   web3formsKey: "4d71fbd9-d1a9-4d4b-a47b-3a1635586845",
@@ -21,8 +21,7 @@ const CONFIG = {
   daysAhead: 14,
   closed: ["2027-01-14", "2027-02-11", "2027-03-11", "2027-04-08", "2027-05-13", "2027-06-10"], // days with no assessment times
   // Single times already booked or held, as "date time". A day with nothing left disappears from the form.
-  taken: ["2026-12-30 18:30", "2026-12-30 19:30", "2027-01-02 14:00", "2027-01-02 15:00", "2027-01-03 14:00", "2027-01-03 15:00", "2027-01-04 18:30", "2027-01-04 19:30",
-    "2027-01-05 18:30", "2027-01-05 19:30", "2027-01-06 18:30", "2027-01-07 18:30", "2027-01-07 19:30"]
+  taken: ["2026-12-30 18:30", "2026-12-30 19:30"]
 };
 
 const $ = (s, el = document) => el.querySelector(s);
