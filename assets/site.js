@@ -57,6 +57,10 @@ function showPrices() {
   $$("[data-set]").forEach(el => { if (el.dataset.set in set) el.textContent = set[el.dataset.set]; });
   $$("[data-price]").forEach(el => { if (el.dataset.price in four) el.textContent = four[el.dataset.price]; });
   $$("[data-offer]").forEach(el => { el.hidden = !offerOn; });
+  /* the tab title and the text Google shows name the hourly price too */
+  const say = t => t.replace(/\$\d+(?= an hour)/, set.rate);
+  document.title = say(document.title);
+  $$('meta[name="description"], meta[property="og:title"], meta[property="og:description"]').forEach(m => { m.content = say(m.content); });
 }
 showPrices();
 
@@ -70,6 +74,8 @@ const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 8
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 const menuBtn = $("#menuBtn");
 if (menuBtn) {
+  /* turning a tablet swaps the row of links for the phone menu: don't let the closed menu flash on the way */
+  matchMedia("(max-width: 900px)").addEventListener("change", () => { const nav = $(".nav"); nav.style.transition = "none"; setTimeout(() => { nav.style.transition = ""; }, 60); });
   const setMenu = open => {
     if (open) document.documentElement.style.setProperty("--menu-top", header.getBoundingClientRect().bottom + "px"); // below the logo, also when the offer bar is showing
     $$("main, .foot, .offer-bar, .mobile-bar").forEach(el => { el.inert = open; }); // the page behind can't be reached while the menu covers it
